@@ -1,0 +1,192 @@
+<!doctype html><html lang=en-us dir=ltr>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width">
+<meta name=color-scheme content="light dark">
+<link rel=icon href=/favicon-32.png sizes=32x32 type=image/png>
+<link rel=icon href=/favicon-16.png sizes=16x16 type=image/png>
+<link rel=apple-touch-icon href=/icons/icon-192.png>
+<link rel=manifest href=/manifest.json>
+<meta name=theme-color content="#1a1a1a">
+<title>long-rod resistance-model | endap</title>
+<link rel=stylesheet href=/css/main.min.3edce66c97b8f383e9941a14e20ba8782512be3ccf00e02c7baae10aefc1d275.css integrity="sha256-PtzmbJe484PplBoU4guoeCUSvjzPAOAse6rhCu/B0nU=" crossorigin=anonymous>
+<link rel=stylesheet href=/css/ca.min.c39f7021597be65b2ee903490e88bb947ae403938a97e0e5ecab7677a74028bd.css integrity="sha256-w59wIVl75lsu6QNJDoi7lHrkA5OKl+Dl7Kt2d6dAKL0=" crossorigin=anonymous>
+<script src=/js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js integrity="sha256-I80MfYNyY7nq65buLZzPopadqj+gD6HB/ocBqbhyUaE=" crossorigin=anonymous></script>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css>
+</head>
+<body>
+<header>
+<link rel=stylesheet href='/css/header.css?v=1796969965'>
+<h1>endap</h1>
+<nav>
+<ul>
+<li>
+<a href=/>Home</a>
+</li>
+</ul>
+</nav>
+</header>
+<main>
+<head>
+<link rel=stylesheet href='/css/notes.css?v=1796969965'>
+</head>
+<div class=note-container>
+<h1 class=note-title>
+long-rod resistance-model
+</h1>
+<div class=info-after-title>
+<ul class=authors-container>
+<li class=author>
+<a href=https://endap.github.io/authors/viridi/>Sparisoma Viridi</a>
+</li>
+</ul>
+<div class=date-reading-time-edit>
+<time datetime="2026-12-08T09:48:35 07:00">8 Dec 2026</time>
+&#183;
+3 mins read
+</div>
+</div>
+<div class=note-content>
+<p>A long homogenous metal rod lies along $x$-axis from $x = 0$ to $x = L$ where its cross section might be varied with $x$. Resistance is measured using a common two point probe method <sup id=fnref:1><a href=#fn:1 class=footnote-ref role=doc-noteref>1</a></sup>, which is assuming ideal and the value can be directly obtained without the necessity to calculate it from given current and measured voltage or vice versa via Ohm&rsquo;s law <sup id=fnref:2><a href=#fn:2 class=footnote-ref role=doc-noteref>2</a></sup>. The relation between modeled cross section $A$ and measured resistance $R$ can be obtained using Pouillet’s law <sup id=fnref:3><a href=#fn:3 class=footnote-ref role=doc-noteref>3</a></sup>. Details how to obtain $R$ from two point probe method, whose probes are at $x = x_a$ and $x = x_b$, where the thinning defect is located around $x = x_d$, are given in this post.</p>
+<h2 id=defect>defect</h2>
+<p>Only thinning defect is considered here, which can be represented using</p>
+<p>$$\tag{1}
+D(x) = d_0 \cdot \left\{
+\begin{matrix}
+1, & x_d - \frac12 l \le x, \newline
+f(x), & x_d - \frac12 l \le x \le x_d + \frac12 l &lt; x, \newline
+1, & x \le x_d + \frac12 l,
+\end{matrix}
+\right.
+$$</p>
+<p>where $d_0$ is the original diameter of health metal rod.</p>
+<h2 id=resistance>resistance</h2>
+<p>Introducing Eqn (1) to Pouillet’s law will give following formulation</p>
+<p>$$\tag{2}
+R = \rho \int \frac{dx}{A(x)} = \frac{4\rho}{\pi^2} \int \frac{dx}{D^2(x)}
+$$</p>
+<p>when electrical resistivity $\rho$ is assumed always constant.</p>
+<h2 id=thinning>thinning</h2>
+<p>For smooth change and continues function a thinning can be modeled assumed</p>
+<p>$$\tag{3}
+f(x) = \tfrac12 (1 - \alpha) \cos k[x - (x_d - \tfrac12 l)] + \alpha
+$$</p>
+<p>with</p>
+<p>$$\tag{4}
+k = \frac{2\pi}{l}
+$$</p>
+<p>is defect length and</p>
+<p>$$\tag{5}
+\alpha = \frac{d}{d_0}
+$$</p>
+<p>is thinning diameter ratio.</p>
+<h2 id=formula>formula</h2>
+<p>Resistance measured using two-probe method at $x = x_a$ and $x = x_b$ is simply</p>
+<p>$$\tag{6}
+R(x_a, x_b) = \frac{4\rho}{\pi^2} \int_{x_a}^{x_b} \frac{dx}{D^2(x)}
+$$</p>
+<p>using definite integral <sup id=fnref:4><a href=#fn:4 class=footnote-ref role=doc-noteref>4</a></sup> with slightly different notation compared to the common one.</p>
+<h2 id=numerical>numerical</h2>
+<p>Since Eqn (3) is flexible to choose, having numerical solution intead of an analytical one is preferable. For a first order differential equation</p>
+<p>$$\tag{7}
+h(x) = \frac{d}{dx} g(x)
+$$</p>
+<p>Euler&rsquo;s method can be used <sup id=fnref:5><a href=#fn:5 class=footnote-ref role=doc-noteref>5</a></sup></p>
+<p>$$\tag{8}
+g(x + \Delta x) = g(x) + h(x) \Delta x
+$$</p>
+<p>with $\Delta x$ determines accuracy of the solution. If the problem is already in integral form as in Eqn (6) trapezium rule <sup id=fnref:6><a href=#fn:6 class=footnote-ref role=doc-noteref>6</a></sup></p>
+<p>$$\tag{9}
+\int_{x_a}^{x_b} h(x) dx \approx \frac{\Delta x}{2} \sum_{i = 1}^n [ f(x_i) + f(x_{i+1}) ]
+$$</p>
+<p>is applicable, where</p>
+<p>$$\tag{10}
+\Delta x = \frac{x_b - x_a}{n}
+$$</p>
+<p>and</p>
+<p>$$\tag{11}
+x_i = x_a + (i-1) \Delta x.
+$$</p>
+<h2 id=solution>solution</h2>
+<p>Using Eqns (1)-(3), (6), (9)-(11) following solution can be obtained</p>
+<p>$$\tag{12}
+R(x_a, x_b) \approx \frac{2 \rho \Delta x}{\pi^2} \sum_{i=1}^n \left[ \frac{1}{D^2(x_i)} + \frac{1}{D^2(x_{i+1})} \right],
+$$</p>
+<p>which gives resistance measurement value using two-probe method at $x = x_a$ and $x = x_b$.</p>
+<h2 id=refs>refs</h2>
+<div class=footnotes role=doc-endnotes>
+<hr>
+<ol>
+<li id=fn:1>
+<p>Conrad Rizal, Boris Nirauala, &ldquo;Ferromagnetic Alloys: Magnetoresistance, Microstructure, Magnetism, and Beyond (Review)&rdquo;, Journal of Nano- and Electronic Physics, vol 7, no 4, p 04068, 2015, url
+<a href=https://jnep.sumdu.edu.ua/en/component/content/full_article/1667 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://jnep.sumdu.edu.ua/en/component/content/full_article/1667 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261208].&#160;<a href=#fnref:1 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:2>
+<p>Wikipedia contributors, &ldquo;Ohm&rsquo;s law&rdquo;, Wikipedia, The Free Encyclopedia, 25 Nov 2026, 11:47 UTC, url
+<a href="https://en.wikipedia.org/w/index.php?oldid=1387779407" target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://en.wikipedia.org/w/index.php?oldid=1387779407 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261207].&#160;<a href=#fnref:2 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:3>
+<p>Kurt Heckman, vCollections, &ldquo;Resistance (Pouillet&rsquo;s Law)&rdquo;, vCalc, 29 Sep 2022, url
+<a href=https://www.vcalc.com/wiki/vcalc/pouillets-law-resistance target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://www.vcalc.com/wiki/vcalc/pouillets-law-resistance <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261207].&#160;<a href=#fnref:3 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:4>
+<p>Rod Pierce, &ldquo;Definite Integrals&rdquo;, Math Is Fun (Advanced), 23 Feb 2026, url
+<a href=https://www.mathsisfun.com/calculus/integration-definite.html target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://www.mathsisfun.com/calculus/integration-definite.html <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261209].&#160;<a href=#fnref:4 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:5>
+<p>Lin McMullin, &ldquo;Euler’s Method&rdquo;, Teaching Calculus, 12 Jan 2015, url
+<a href=https://teachingcalculus.com/2015/01/12/eulers-method/ target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://teachingcalculus.com/2015/01/12/eulers-method/ <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261209].&#160;<a href=#fnref:5 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:6>
+<p>Matheus Gomes, &ldquo;Understanding The Trapezium Rule&rdquo;, 20 Mar 2021, url
+<a href=https://matgomes.com/understanding-trapezium-rule/ target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://matgomes.com/understanding-trapezium-rule/ <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261209].&#160;<a href=#fnref:6 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<link rel=stylesheet href=https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css integrity=sha384-vKruj+a13U8yHIkAyGgK1J3ArTLzrFGBbBc0tDp4ad/EyewESeXE/Iv67Aj8gKZ0 crossorigin=anonymous>
+<script defer src=https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.js integrity=sha384-PwRUT/YqbnEjkZO0zZxNqcxACrXe+j766U2amXcgMg5457rve2Y7I6ZJSm2A0mS4 crossorigin=anonymous></script>
+<script defer src=https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/mhchem.min.js integrity=sha384-ifpG+NlgMq0kvOSGqGQxW1mJKpjjMDmZdpKGq3tbvD3WPhyshCEEYClriK/wRVU0 crossorigin=anonymous></script>
+<script defer src=https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/auto-render.min.js integrity=sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05 crossorigin=anonymous onload='renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:!0},{left:"$",right:"$",display:!1},{left:"\\(",right:"\\)",display:!1},{left:"\\[",right:"\\]",display:!0}]})'></script>
+</main>
+<footer>
+<link rel=stylesheet href='/css/footer.css?v=1796969965'>
+<p>
+Copyright Sparisoma Viridi 2026<a href=/butiran/h2/ style=cursor:text>.</a>
+All rights reserved.
+Unless stated otherwise in a note.
+</p>
+</footer>
+</body>
+</html>

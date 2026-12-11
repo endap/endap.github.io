@@ -1,0 +1,228 @@
+<!doctype html><html lang=en-us dir=ltr>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width">
+<meta name=color-scheme content="light dark">
+<link rel=icon href=/favicon-32.png sizes=32x32 type=image/png>
+<link rel=icon href=/favicon-16.png sizes=16x16 type=image/png>
+<link rel=apple-touch-icon href=/icons/icon-192.png>
+<link rel=manifest href=/manifest.json>
+<meta name=theme-color content="#1a1a1a">
+<title>long-rod resistance-problem | endap</title>
+<link rel=stylesheet href=/css/main.min.3edce66c97b8f383e9941a14e20ba8782512be3ccf00e02c7baae10aefc1d275.css integrity="sha256-PtzmbJe484PplBoU4guoeCUSvjzPAOAse6rhCu/B0nU=" crossorigin=anonymous>
+<link rel=stylesheet href=/css/ca.min.c39f7021597be65b2ee903490e88bb947ae403938a97e0e5ecab7677a74028bd.css integrity="sha256-w59wIVl75lsu6QNJDoi7lHrkA5OKl+Dl7Kt2d6dAKL0=" crossorigin=anonymous>
+<script src=/js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js integrity="sha256-I80MfYNyY7nq65buLZzPopadqj+gD6HB/ocBqbhyUaE=" crossorigin=anonymous></script>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css>
+</head>
+<body>
+<header>
+<link rel=stylesheet href='/css/header.css?v=1796969965'>
+<h1>endap</h1>
+<nav>
+<ul>
+<li>
+<a href=/>Home</a>
+</li>
+</ul>
+</nav>
+</header>
+<main>
+<head>
+<link rel=stylesheet href='/css/notes.css?v=1796969965'>
+</head>
+<div class=note-container>
+<h1 class=note-title>
+long-rod resistance-problem
+</h1>
+<div class=info-after-title>
+<ul class=authors-container>
+<li class=author>
+<a href=https://endap.github.io/authors/viridi/>Sparisoma Viridi</a>
+</li>
+</ul>
+<div class=date-reading-time-edit>
+<time datetime="2026-12-09T06:14:46 07:00">9 Dec 2026</time>
+&#183;
+3 mins read
+</div>
+</div>
+<div class=note-content>
+<p>A long homogenous metal rod with electrical resistivity $\rho$ lies along $x$-axis from $x = 0$ to $x = L$, where its diameter $D$ is varied with $x$ according to following function</p>
+<p>$$\tag{1}
+D(x) = d_0 \cdot \left\{
+\begin{matrix}
+1, & x_d - \frac12 l \le x, \newline
+\tfrac12 (1 - \alpha) \left\{ 1 + \cos k[x - (x_d - \tfrac12 l)] \right\} + \alpha, & x_d - \frac12 l \le x \le x_d + \frac12 l &lt; x, \newline
+1, & x \le x_d + \frac12 l,
+\end{matrix}
+\right.
+$$</p>
+<p>where</p>
+<p>$$\tag{2}
+l = \frac{2\pi}{k}
+$$</p>
+<p>and</p>
+<p>$$\tag{3}
+\alpha = \frac{d}{d_0}
+$$</p>
+<p>are thinning length and diameter ratio for defect centered at $x = x_d$. Health part of the rod has diameter $d_0$, while the mininum diameter of defected part is $d$, which is less than $d_0$.</p>
+<script src=/js/chartjs/4.5.1/chart.umd.min.js defer></script>
+<div id=cnt></div>
+<script>document.addEventListener("DOMContentLoaded",function(){const n=document.getElementById("cnt");Object.assign(n.style,{width:"100%"});const e=document.createElement("canvas");Object.assign(e.style,{width:"100%",border:"1px solid var(--muted-border)"});function s(e){return getComputedStyle(document.documentElement).getPropertyValue(e).trim()}function t(e,t,n,s,o){const a=2*Math.PI/n;let i=1;return t-.5*n<e&&e<t+.5*n&&(i=.5*(1-o)*(1+Math.cos(a*(e-(t-.5*n))))+o),s*i}function o(){const r=1,n=0,u=r,e=500,i=.01,s=.4,a=.5*r,g=2*Math.PI/s,o=(u-n)/e,h=.8,c=[];for(let r=0;r<e;r++){const m=2*Math.PI*r/e,l=n+r*o,d=t(l,a,s,i,h),u={x:l,y:d};c.push(u)}const m=.5,l=[];for(let r=0;r<e;r++){const h=2*Math.PI*r/e,c=n+r*o,d=t(c,a,s,i,m),u={x:c,y:d};l.push(u)}const f=.2,d=[];for(let r=0;r<e;r++){const h=2*Math.PI*r/e,c=n+r*o,l=t(c,a,s,i,f),u={x:c,y:l};d.push(u)}const p={datasets:[{label:"α = 0.8",data:c,backgroundColor:"rgb(255, 99, 132)",pointRadius:1,pointHoverRadius:4},{label:"α = 0.5",data:l,backgroundColor:"rgb(99, 132, 255)",pointRadius:1,pointHoverRadius:4},{label:"α = 0.2",data:d,backgroundColor:"rgb(132, 255, 99)",pointRadius:1,pointHoverRadius:4}]};return p}const i={type:"scatter",data:o(),options:{responsive:!1,maintainAspectRatio:!1,scales:{x:{type:"linear",position:"bottom",grid:{color:s("--muted-border")},title:{text:"x",display:!0}},y:{type:"linear",position:"left",grid:{color:s("--muted-border")},title:{text:"D",display:!0},min:0,max:.012}}}};n.append(e),new Chart(e,i)})</script>
+<p>Figure 1. Diameter profile for $L$ = 1, $d_0$ = 0.01, $x_d$ = 0.5, and $l$ = 0.4 for $\alpha$ = 0.8 (red, top), 0.5 (blue, middle), and 0.2 (green, bottom).</p>
+<p>Pouillet’s law <sup id=fnref:1><a href=#fn:1 class=footnote-ref role=doc-noteref>1</a></sup> is reformulated into integral form <sup id=fnref:2><a href=#fn:2 class=footnote-ref role=doc-noteref>2</a></sup> and its definitive integral <sup id=fnref:3><a href=#fn:3 class=footnote-ref role=doc-noteref>3</a></sup> is solved using trapezium rule <sup id=fnref:4><a href=#fn:4 class=footnote-ref role=doc-noteref>4</a></sup> to get the resistance</p>
+<p>$$\tag{4}
+R(x_a, x_b) \approx \frac{2 \rho \Delta x}{\pi^2} \sum_{i=1}^n \left[ \frac{1}{D^2(x_i)} + \frac{1}{D^2(x_{i+1})} \right],
+$$</p>
+<p>measured using two-point probe at $x = x_a$ and $x = x_b$, where</p>
+<p>$$\tag{5}
+\Delta x = \frac{x_b - x_a}{n}
+$$</p>
+<p>and</p>
+<p>$$\tag{6}
+x_i = x_a + (i-1) \Delta x.
+$$</p>
+<p>Number of strips or intervals in applying trapezium rule is $n$.</p>
+<h2 id=questions>questions</h2>
+<p>Answer following questions in the class using given answer sheet and submit it via exam supervisors during the exam session as instructed. Fill presence in the class and SIX. Notice bonus info on GitHub Issues.</p>
+<ol>
+<li>
+<a href=/26l18/>
+<span>
+[<strong>point 10</strong>]
+</span>
+</a>
+Plot Eqn (1) in a scatter plot, with $L$ = 1, $d_0$ = 0.01, $x_d$ = 0.5, and $l$ = 0.4, for $\alpha$ = 0.8, 0.5, 0.2.</li>
+<li>
+<a href=/26l18/>
+<span>
+[<strong>point 10</strong>]
+</span>
+</a>
+Explain roles of $L$, $d_0$, $x_d$, $l$, and $\alpha$ by putting some related marks on the plot.</li>
+<li>
+<a href=/26l18/>
+<span>
+[<strong>point 10</strong>]
+</span>
+</a>
+Write Pouillet’s law and explain it in brief.</li>
+<li>
+<a href=/26l18/>
+<span>
+[<strong>point 10</strong>]
+</span>
+</a>
+Reformulate Pouillet’s law into integral form if diameter $D$ is not constant.</li>
+<li>
+<a href=/26l18/>
+<span>
+[<strong>point 10</strong>]
+</span>
+</a>
+Explain the difference between indefinite and definite integrals.</li>
+<li>
+<a href=/26l18/>
+<span>
+[<strong>point 10</strong>]
+</span>
+</a>
+Write trapezium rule in solving a definite integral numerically.</li>
+<li>
+<a href=/26l18/>
+<span>
+[<strong>point 10</strong>]
+</span>
+</a>
+Apply the rule to integral form of Pouillet’s law.</li>
+<li>
+<a href=/26l18/>
+<span>
+[<strong>point 10</strong>]
+</span>
+</a>
+Explain about two-point probe resistance measurement method.</li>
+<li>
+<a href=/26l18/>
+<span>
+[<strong>point 10</strong>]
+</span>
+</a>
+Derive Eqn (4) from one of your previous answers.</li>
+<li>
+<a href=/26l18/>
+<span>
+[<strong>point 10</strong>]
+</span>
+</a>
+Using generative AI create illustration the use of Eqn (4) in the relation with two-point probe resistance measurement method and previous answered scatter plot of diameter.</li>
+</ol>
+<h2 id=notes>notes</h2>
+<ul>
+<li>Minimum code for displaying scatter plot is available on
+<a href=/26h09/>
+<span>
+26h09
+</span>
+</a>
+.</li>
+</ul>
+<h2 id=refs>refs</h2>
+<div class=footnotes role=doc-endnotes>
+<hr>
+<ol>
+<li id=fn:1>
+<p>Kurt Heckman, vCollections, &ldquo;Resistance (Pouillet&rsquo;s Law)&rdquo;, vCalc, 29 Sep 2022, url
+<a href=https://www.vcalc.com/wiki/vcalc/pouillets-law-resistance target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://www.vcalc.com/wiki/vcalc/pouillets-law-resistance <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261207].&#160;<a href=#fnref:1 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:2>
+<p>GPT-6, &ldquo;Integral reformulation process&rdquo;, ChatGPT, 9 Dec 2026, url
+<a href=https://chatgpt.com/share/6b189412-b004-83ec-840a-0795201dc372 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b189412-b004-83ec-840a-0795201dc372 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261209].&#160;<a href=#fnref:2 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:3>
+<p>Rod Pierce, &ldquo;Definite Integrals&rdquo;, Math Is Fun (Advanced), 23 Feb 2026, url
+<a href=https://www.mathsisfun.com/calculus/integration-definite.html target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://www.mathsisfun.com/calculus/integration-definite.html <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261209].&#160;<a href=#fnref:3 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:4>
+<p>Matheus Gomes, &ldquo;Understanding The Trapezium Rule&rdquo;, 20 Mar 2021, url
+<a href=https://matgomes.com/understanding-trapezium-rule/ target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://matgomes.com/understanding-trapezium-rule/ <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261209].&#160;<a href=#fnref:4 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<link rel=stylesheet href=https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css integrity=sha384-vKruj+a13U8yHIkAyGgK1J3ArTLzrFGBbBc0tDp4ad/EyewESeXE/Iv67Aj8gKZ0 crossorigin=anonymous>
+<script defer src=https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.js integrity=sha384-PwRUT/YqbnEjkZO0zZxNqcxACrXe+j766U2amXcgMg5457rve2Y7I6ZJSm2A0mS4 crossorigin=anonymous></script>
+<script defer src=https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/mhchem.min.js integrity=sha384-ifpG+NlgMq0kvOSGqGQxW1mJKpjjMDmZdpKGq3tbvD3WPhyshCEEYClriK/wRVU0 crossorigin=anonymous></script>
+<script defer src=https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/auto-render.min.js integrity=sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05 crossorigin=anonymous onload='renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:!0},{left:"$",right:"$",display:!1},{left:"\\(",right:"\\)",display:!1},{left:"\\[",right:"\\]",display:!0}]})'></script>
+</main>
+<footer>
+<link rel=stylesheet href='/css/footer.css?v=1796969965'>
+<p>
+Copyright Sparisoma Viridi 2026<a href=/butiran/h2/ style=cursor:text>.</a>
+All rights reserved.
+Unless stated otherwise in a note.
+</p>
+</footer>
+</body>
+</html>
