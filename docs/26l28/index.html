@@ -1,0 +1,157 @@
+<!doctype html><html lang=en-us dir=ltr>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width">
+<meta name=color-scheme content="light dark">
+<link rel=icon href=/favicon-32.png sizes=32x32 type=image/png>
+<link rel=icon href=/favicon-16.png sizes=16x16 type=image/png>
+<link rel=apple-touch-icon href=/icons/icon-192.png>
+<link rel=manifest href=/manifest.json>
+<meta name=theme-color content="#1a1a1a">
+<title>a freestyle exploration as 2.5 session in learning arduino | endap</title>
+<link rel=stylesheet href=/css/main.min.3edce66c97b8f383e9941a14e20ba8782512be3ccf00e02c7baae10aefc1d275.css integrity="sha256-PtzmbJe484PplBoU4guoeCUSvjzPAOAse6rhCu/B0nU=" crossorigin=anonymous>
+<link rel=stylesheet href=/css/ca.min.c39f7021597be65b2ee903490e88bb947ae403938a97e0e5ecab7677a74028bd.css integrity="sha256-w59wIVl75lsu6QNJDoi7lHrkA5OKl+Dl7Kt2d6dAKL0=" crossorigin=anonymous>
+<script src=/js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js integrity="sha256-I80MfYNyY7nq65buLZzPopadqj+gD6HB/ocBqbhyUaE=" crossorigin=anonymous></script>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css>
+</head>
+<body>
+<header>
+<link rel=stylesheet href='/css/header.css?v=1797380271'>
+<h1>endap</h1>
+<nav>
+<ul>
+<li>
+<a href=/>Home</a>
+</li>
+</ul>
+</nav>
+</header>
+<main>
+<head>
+<link rel=stylesheet href='/css/notes.css?v=1797380271'>
+</head>
+<div class=note-container>
+<h1 class=note-title>
+a freestyle exploration as 2.5 session in learning arduino
+</h1>
+<div class=info-after-title>
+<ul class=authors-container>
+<li class=author>
+<a href=https://endap.github.io/authors/viridi/>Sparisoma Viridi</a>
+</li>
+</ul>
+<div class=date-reading-time-edit>
+<time datetime="2026-12-13T18:44:28 07:00">13 Dec 2026</time>
+&#183;
+3 mins read
+</div>
+</div>
+<div class=note-content>
+<ul>
+<li>Open Arduino IDE 2 in macOS using Finder.</li>
+<li>Wait until an application window opened.</li>
+<li>Notice that there is a default code on the code section
+<pre tabindex=0><code>void setup() {
+  // put your setup code here, to run once:
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+
+}
+</code></pre></li>
+<li>Leave the code as is for now.</li>
+<li>Find the drop-down menu with Select Board text in it.</li>
+<li>Click it to show available options, which are
+<ul>
+<li>Unknown <code>/dev/cu.debug-console</code>,</li>
+<li>Unknown <code>/dev/cu.Bluetooth-Incoming-Port</code>.</li>
+</ul>
+</li>
+<li>Confirm that it lists two Unknown boards.</li>
+<li>Plug a clone board of Arduino Uno via USB cable.</li>
+<li>Observer the LEDs, where ON is on and L is blinking.</li>
+<li>Click again the Select Board drop-down menu.</li>
+<li>See that it has additional board
+<ul>
+<li>Uknnown <code>/dev/cu-usbserial-1110</code>.</li>
+</ul>
+</li>
+<li>Choose this new board.</li>
+<li>Find Arduino Uno in the search field.</li>
+<li>Notice that two items are checked
+<ul>
+<li>on the left Arduino UNO</li>
+<li>on the right <code>/dev.cu.usbserial-1110</code> Serial Port (USB).</li>
+</ul>
+</li>
+<li>Click OK botton at the bottom right.</li>
+<li>Notice that the drop-down menu now show Arduino UNO.</li>
+<li>Click ✓ to verify and get following messages in Output section below
+<pre tabindex=0><code>Sketch uses 444 bytes (1%) of program storage space. Maximum is 32256 bytes.
+Global variables use 9 bytes (0%) of dynamic memory, leaving 2039 bytes for local variables. Maximum is 2048 bytes.
+</code></pre></li>
+<li>Clik → to upload the code to the board and get following messages</li>
+</ul>
+<pre tabindex=0><code>Sketch uses 444 bytes (1%) of program storage space. Maximum is 32256 bytes.
+Global variables use 9 bytes (0%) of dynamic memory, leaving 2039 bytes for local variables. Maximum is 2048 bytes.
+</code></pre><ul>
+<li>Notice that the LED for L is now on and not blinking anymore.</li>
+<li>Change the code as follows
+<pre tabindex=0><code>void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);
+  delay(1000);
+
+  digitalWrite(LED_BUILTIN, LOW);
+  delay(1000);
+}
+</code></pre></li>
+<li>Verify the code using ✓ and get following messages
+<pre tabindex=0><code> Sketch uses 924 bytes (2%) of program storage space. Maximum is 32256 bytes.
+Global variables use 9 bytes (0%) of dynamic memory, leaving 2039 bytes for local variables. Maximum is 2048 bytes.
+</code></pre></li>
+<li>Upload the new code using &amp;rightarrow and get following messages
+<pre tabindex=0><code>Sketch uses 924 bytes (2%) of program storage space. Maximum is 32256 bytes.
+Global variables use 9 bytes (0%) of dynamic memory, leaving 2039 bytes for local variables. Maximum is 2048 bytes.
+</code></pre></li>
+<li>Notice that it is now blinking again.</li>
+<li>Unplug USB cable to turn of the Arduino UNO.</li>
+<li>Close the Arduino IDE.</li>
+</ul>
+<h2 id=notes>notes</h2>
+<ul>
+<li>The last seven until second steps are not freestyle exploration anymore since I get help from a generative AI <sup id=fnref:1><a href=#fn:1 class=footnote-ref role=doc-noteref>1</a></sup>.</li>
+</ul>
+<h2 id=refs>refs</h2>
+<div class=footnotes role=doc-endnotes>
+<hr>
+<ol>
+<li id=fn:1>
+<p>GPT-6, &ldquo;Arduino LED Behavior Explanation&rdquo;, ChatGPT, 13 Dec 2026, url
+<a href=https://chatgpt.com/share/6b1e8e08-5240-83ec-81ac-9bfde0881c8b target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b1e8e08-5240-83ec-81ac-9bfde0881c8b <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261213].&#160;<a href=#fnref:1 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</main>
+<footer>
+<link rel=stylesheet href='/css/footer.css?v=1797380271'>
+<p>
+Copyright Sparisoma Viridi 2026<a href=/butiran/h2/ style=cursor:text>.</a>
+All rights reserved.
+Unless stated otherwise in a note.
+</p>
+</footer>
+</body>
+</html>

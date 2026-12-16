@@ -1,0 +1,250 @@
+<!doctype html><html lang=en-us dir=ltr>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width">
+<meta name=color-scheme content="light dark">
+<link rel=icon href=/favicon-32.png sizes=32x32 type=image/png>
+<link rel=icon href=/favicon-16.png sizes=16x16 type=image/png>
+<link rel=apple-touch-icon href=/icons/icon-192.png>
+<link rel=manifest href=/manifest.json>
+<meta name=theme-color content="#1a1a1a">
+<title>install arduino ide 2 on macos as second session | endap</title>
+<link rel=stylesheet href=/css/main.min.3edce66c97b8f383e9941a14e20ba8782512be3ccf00e02c7baae10aefc1d275.css integrity="sha256-PtzmbJe484PplBoU4guoeCUSvjzPAOAse6rhCu/B0nU=" crossorigin=anonymous>
+<link rel=stylesheet href=/css/ca.min.c39f7021597be65b2ee903490e88bb947ae403938a97e0e5ecab7677a74028bd.css integrity="sha256-w59wIVl75lsu6QNJDoi7lHrkA5OKl+Dl7Kt2d6dAKL0=" crossorigin=anonymous>
+<script src=/js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js integrity="sha256-I80MfYNyY7nq65buLZzPopadqj+gD6HB/ocBqbhyUaE=" crossorigin=anonymous></script>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css>
+</head>
+<body>
+<header>
+<link rel=stylesheet href='/css/header.css?v=1797380271'>
+<h1>endap</h1>
+<nav>
+<ul>
+<li>
+<a href=/>Home</a>
+</li>
+</ul>
+</nav>
+</header>
+<main>
+<head>
+<link rel=stylesheet href='/css/notes.css?v=1797380271'>
+</head>
+<div class=note-container>
+<h1 class=note-title>
+install arduino ide 2 on macos as second session
+</h1>
+<div class=info-after-title>
+<ul class=authors-container>
+<li class=author>
+<a href=https://endap.github.io/authors/viridi/>Sparisoma Viridi</a>
+</li>
+</ul>
+<div class=date-reading-time-edit>
+<time datetime="2026-12-13T17:17:59 07:00">13 Dec 2026</time>
+&#183;
+3 mins read
+</div>
+</div>
+<div class=note-content>
+<p><strong>Install Arduino IDE 2 macOS as second session</strong> <br>
+Finding info about the clone of the board and OS before installation <br>
+url
+<a href=https://medium.com/p/2057a7e8363a target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://medium.com/p/2057a7e8363a <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+</p>
+<p>
+<a href=https://miro.medium.com/v2/resize:fit:1400/format:webp/1*3s336s5wN4STcQrcjUXmTA.jpeg target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>1*3s336s5wN4STcQrcjUXmTA.jpeg</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+<br>
+Fig 1 A clone of an Arduino Uno board.</p>
+<p>It is a second session of my journey in learning Arduino, where the first one is buying the board (Viridi, 2026) <sup id=fnref:1><a href=#fn:1 class=footnote-ref role=doc-noteref>1</a></sup>. From above figure there are two codes, that might be matter, which are Atmel MEGA 328PB 25300 TH 25306GP and CH340G 205695F14. The computer use is Apple M4 with 24 GB RAM and macOS Sequoia 15.5. A discussion with a generative AI confirms that the board, OS, and IDE might work together with additional setting (GPT-6, 2026) <sup id=fnref:2><a href=#fn:2 class=footnote-ref role=doc-noteref>2</a></sup>.</p>
+<h2 id=installer>installer</h2>
+<p>Visit
+<a href=https://www.arduino.cc/en/software/ target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://www.arduino.cc/en/software/ <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+to download the installer.</p>
+<p>
+<a href=https://miro.medium.com/v2/resize:fit:1400/format:webp/1*BKI4mm0JjwGpYOkIrqhLRA.png target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>1*BKI4mm0JjwGpYOkIrqhLRA.png</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+</p>
+<p>
+<a href=https://miro.medium.com/v2/resize:fit:1400/format:webp/1*kX_TW8RHnv4UYNFZ1Jqu4A.png target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>1*kX_TW8RHnv4UYNFZ1Jqu4A.png</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+</p>
+<p>Choose macOS Apple Silicon 12 Monterey or newer (64-bit) and click Download button on the right.</p>
+<p>
+<a href=https://miro.medium.com/v2/resize:fit:1400/format:webp/1*j4s5VPKS4U0Nek4oKlx_xA.png target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>1*j4s5VPKS4U0Nek4oKlx_xA.png</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+</p>
+<p>Click Allow to confirm the installer.</p>
+<p>
+<a href=https://miro.medium.com/v2/resize:fit:1400/format:webp/1*1Z2A8GEEGWCArW6kptVqXg.png target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>1*1Z2A8GEEGWCArW6kptVqXg.png</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+</p>
+<p>Wait for the download to complete.</p>
+<p>
+<a href=https://miro.medium.com/v2/resize:fit:1400/format:webp/1*kWNJqcB3TowwVCGZYRS7GA.png target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>1*kWNJqcB3TowwVCGZYRS7GA.png</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+</p>
+<p>Find the installer in Downloads using Finder.</p>
+<p>
+<a href=https://miro.medium.com/v2/resize:fit:1400/format:webp/1*9AycIL9JO1bdLeimoEH1Sw.png target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>1*9AycIL9JO1bdLeimoEH1Sw.png</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+</p>
+<p>Move it to your installers folder if necessary.</p>
+<p>
+<a href=https://miro.medium.com/v2/resize:fit:1400/format:webp/1*JHfgUSXD_dRrPjBU6dbd9Q.png target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>1*JHfgUSXD_dRrPjBU6dbd9Q.png</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+</p>
+<p>Now the installer is saved.</p>
+<h2 id=installation>installation</h2>
+<p>Navigate to your installer folder where you have saved the installer <code>arduino-ide_2.3.11_macOS_arm64.dmg</code> with size about <code>198.4 MB</code>.</p>
+<p>
+<a href=https://miro.medium.com/v2/resize:fit:1400/format:webp/1*JHfgUSXD_dRrPjBU6dbd9Q.png target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>1*JHfgUSXD_dRrPjBU6dbd9Q.png</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+</p>
+<p>Choose it and double click it.</p>
+<p>
+<a href=https://miro.medium.com/v2/resize:fit:1400/format:webp/1*Cmk3PeGWfLbBBGtFaMO6NQ.png target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>1*Cmk3PeGWfLbBBGtFaMO6NQ.png</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+</p>
+<p>It will open another window for installing the application.</p>
+<p>
+<a href=https://miro.medium.com/v2/resize:fit:1400/format:webp/1*cTJDiaCv90NEj1FVR7DPug.png target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>1*cTJDiaCv90NEj1FVR7DPug.png</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+</p>
+<p>Drag the Arduino IDE icon to Applications folder icon. Wait until all copying finishes. Click Applications.</p>
+<p>
+<a href=https://miro.medium.com/v2/resize:fit:1400/format:webp/1*PBvHfp59A5ehE_-ax3vHbA.png target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>1*PBvHfp59A5ehE_-ax3vHbA.png</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+</p>
+<p>It shows that Arduino IDE is installed. Close the installation and Applications folder windows.</p>
+<h2 id=launching>launching</h2>
+<p>You can use Finder to open Arduino IDE.</p>
+<p>
+<a href=https://miro.medium.com/v2/resize:fit:1400/format:webp/1*wft2jonfBS49pI9dBVQ2dA.png target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>1*wft2jonfBS49pI9dBVQ2dA.png</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+</p>
+<p>Type arduinio ide and press return or enter key to open.</p>
+<p>
+<a href=https://miro.medium.com/v2/resize:fit:1400/format:webp/1*I0tkw61uqei3CxmVHKdqIg.png target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>1*I0tkw61uqei3CxmVHKdqIg.png</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+</p>
+<p>It will open and install necessary packages. Then you can close it as you close another application window. Remember also eject the Arduino installer disk image, where it is shown usually in Desktop screen.</p>
+<h2 id=closing>closing</h2>
+<p>After reading this story you will be able to</p>
+<ul>
+<li>find the right installer of Arduino IDE 2 for macOS Apple Silicon,</li>
+<li>install the application, and</li>
+<li>launch and close the application.</li>
+</ul>
+<h2 id=notes>notes</h2>
+<p>Following notes are not included in the Medium story.</p>
+<ul>
+<li>While not familiar with application installation in macOS, there is pop-up winwod asking about allowing Arduino IDE to find device on local network. This request is denied as suggested and might be later granted if necessary <sup id=fnref:3><a href=#fn:3 class=footnote-ref role=doc-noteref>3</a></sup>.</li>
+<li>Continuing previous unfamiliary I have click Arduino IDE and Applications icons instead drag the left one and drop it to the right one, which is the reason opening multiple times the application still showing downloading packages and it can not be found in Finder. A guidance is given <sup id=fnref:4><a href=#fn:4 class=footnote-ref role=doc-noteref>4</a></sup> and then I can install it properly.</li>
+</ul>
+<h2 id=refs>refs</h2>
+<div class=footnotes role=doc-endnotes>
+<hr>
+<ol>
+<li id=fn:1>
+<p>Sparisoma Viridi, &ldquo;First session in learning Arduino&rdquo;, Medium, 12 Dec 2026, url
+<a href=https://medium.com/p/bf8d8d306eed target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://medium.com/p/bf8d8d306eed <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261213].&#160;<a href=#fnref:1 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:2>
+<p>GPT-6, &ldquo;Arduino Setup on Mac&rdquo;, ChatGPT, 13 Dec 2026, url
+<a href=https://chatgpt.com/share/6b1e299f-4fe8-83ec-acfa-a228d40db01c target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b1e299f-4fe8-83ec-acfa-a228d40db01c <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261213].&#160;<a href=#fnref:2 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:3>
+<p>GPT-6, &ldquo;Arduino network permission&rdquo;, ChatGPT, 13 Dec 2026, url
+<a href=https://chatgpt.com/share/6b1e74c6-7ad4-83ec-8644-ef0a56d623c8 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b1e74c6-7ad4-83ec-8644-ef0a56d623c8 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261213].&#160;<a href=#fnref:3 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:4>
+<p>GPT-6, &ldquo;Arduino installation advice&rdquo;, ChatGPT, 13 Dec 2026, url
+<a href=https://chatgpt.com/share/6b1e74eb-4a60-83ec-bf1d-4775b59abfa9 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b1e74eb-4a60-83ec-bf1d-4775b59abfa9 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261213].&#160;<a href=#fnref:4 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</main>
+<footer>
+<link rel=stylesheet href='/css/footer.css?v=1797380271'>
+<p>
+Copyright Sparisoma Viridi 2026<a href=/butiran/h2/ style=cursor:text>.</a>
+All rights reserved.
+Unless stated otherwise in a note.
+</p>
+</footer>
+</body>
+</html>

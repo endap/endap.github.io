@@ -1,0 +1,275 @@
+<!doctype html><html lang=en-us dir=ltr>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width">
+<meta name=color-scheme content="light dark">
+<link rel=icon href=/favicon-32.png sizes=32x32 type=image/png>
+<link rel=icon href=/favicon-16.png sizes=16x16 type=image/png>
+<link rel=apple-touch-icon href=/icons/icon-192.png>
+<link rel=manifest href=/manifest.json>
+<meta name=theme-color content="#1a1a1a">
+<title>three-js first-learning | endap</title>
+<link rel=stylesheet href=/css/main.min.3edce66c97b8f383e9941a14e20ba8782512be3ccf00e02c7baae10aefc1d275.css integrity="sha256-PtzmbJe484PplBoU4guoeCUSvjzPAOAse6rhCu/B0nU=" crossorigin=anonymous>
+<link rel=stylesheet href=/css/ca.min.c39f7021597be65b2ee903490e88bb947ae403938a97e0e5ecab7677a74028bd.css integrity="sha256-w59wIVl75lsu6QNJDoi7lHrkA5OKl+Dl7Kt2d6dAKL0=" crossorigin=anonymous>
+<script src=/js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js integrity="sha256-I80MfYNyY7nq65buLZzPopadqj+gD6HB/ocBqbhyUaE=" crossorigin=anonymous></script>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css>
+</head>
+<body>
+<header>
+<link rel=stylesheet href='/css/header.css?v=1797380271'>
+<h1>endap</h1>
+<nav>
+<ul>
+<li>
+<a href=/>Home</a>
+</li>
+</ul>
+</nav>
+</header>
+<main>
+<head>
+<link rel=stylesheet href='/css/notes.css?v=1797380271'>
+</head>
+<div class=note-container>
+<h1 class=note-title>
+three-js first-learning
+</h1>
+<div class=info-after-title>
+<ul class=authors-container>
+<li class=author>
+<a href=https://endap.github.io/authors/viridi/>Sparisoma Viridi</a>
+</li>
+</ul>
+<div class=date-reading-time-edit>
+<time datetime="2026-12-15T04:52:05 07:00">15 Dec 2026</time>
+&#183;
+3 mins read
+</div>
+</div>
+<div class=note-content>
+<p>Yersteday supervision of a model, the second version, was very satisfying, since it was transformed from water-electricity with turbine-square-bend-spring-magnet-coil in two perpendicular axes to wind-electricity with wind-turbine-magnet-coil in single axis <sup id=fnref:1><a href=#fn:1 class=footnote-ref role=doc-noteref>1</a></sup>. Such axis design is known as single-throw crankshaft <sup id=fnref:2><a href=#fn:2 class=footnote-ref role=doc-noteref>2</a></sup>, whose simplest illustration in ASCII text is as follows.</p>
+<pre tabindex=0><code>o----------+    +----------o
+           |    |
+           +----+
+</code></pre><p>Fig 1. A single-throw crankshaft.</p>
+<p>Discussion with a generative AI for visualizing the new model suggested the use of Three.js <sup id=fnref:3><a href=#fn:3 class=footnote-ref role=doc-noteref>3</a></sup> but too choose important files from available CDNs is not straightforward <sup id=fnref:4><a href=#fn:4 class=footnote-ref role=doc-noteref>4</a></sup>.</p>
+<h2 id=files>files</h2>
+<p>Two files are downloaded</p>
+<ul>
+<li><code>three.core.min.js</code></li>
+<li><code>three.module.min.js</code></li>
+</ul>
+<p>from
+<a href=https://cdnjs.com/libraries/three.js/0.187.0 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://cdnjs.com/libraries/three.js/0.187.0 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261215] and save in <code>static/js/three/0.187.0/</code>.</p>
+<h2 id=test>test</h2>
+<p>Following is a test for the library.</p>
+<script src=/js/chartjs/4.5.1/chart.umd.min.js defer></script>
+<script type=importmap>
+{"imports":{"three":"/js/three/0.187.0/three.module.min.js"}}
+</script>
+<div id=cnt></div>
+<script type=module>
+  
+import * as THREE from 'three'
+
+const scene = new THREE.Scene();
+const geometry = new THREE.BoxGeometry(1, 1, 1);
+const material = new THREE.MeshBasicMaterial({ color: 0x332288 });
+const mesh = new THREE.Mesh(geometry, material);
+scene.add(mesh);
+
+const temp = {
+  width: 640,
+  height: 320,
+};
+
+const camera = new THREE.PerspectiveCamera(
+  75,
+  temp.width / temp.height,
+);
+
+const renderer = new THREE.WebGLRenderer();
+renderer.setSize(temp.width, temp.height);
+cnt.appendChild(renderer.domElement);
+camera.position.z = 4;
+renderer.render(scene, camera);
+
+</script>
+<p>Fig 2. A cube as a first working example.</p>
+<p>An example <sup id=fnref:5><a href=#fn:5 class=footnote-ref role=doc-noteref>5</a></sup> shown in Fig 2 is used and the file <code>three.module.min.js</code> must be modified manually from</p>
+<pre tabindex=0><code>from&#34;./three.core.js&#34;
+</code></pre><p>to</p>
+<p><code>from"./three.core.min.js"</code></p>
+<p>at two places. Then, after change order in using the camere <sup id=fnref:6><a href=#fn:6 class=footnote-ref role=doc-noteref>6</a></sup>, the the example works.</p>
+<h2 id=next>next</h2>
+<p>Fig 2 is obtained using following code.</p>
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-js data-lang=js><span style=display:flex><span><span style=color:#66d9ef>import</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>as</span> <span style=color:#a6e22e>THREE</span> <span style=color:#a6e22e>from</span> <span style=color:#e6db74>&#39;three&#39;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>scene</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>Scene</span>();
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>geometry</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>BoxGeometry</span>(<span style=color:#ae81ff>1</span>, <span style=color:#ae81ff>1</span>, <span style=color:#ae81ff>1</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>material</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>MeshBasicMaterial</span>({ <span style=color:#a6e22e>color</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0x332288</span> });
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>mesh</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>Mesh</span>(<span style=color:#a6e22e>geometry</span>, <span style=color:#a6e22e>material</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>scene</span>.<span style=color:#a6e22e>add</span>(<span style=color:#a6e22e>mesh</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>temp</span> <span style=color:#f92672>=</span> {
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>width</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>640</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>height</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>320</span>,
+</span></span><span style=display:flex><span>};
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>camera</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>PerspectiveCamera</span>(
+</span></span><span style=display:flex><span>  <span style=color:#ae81ff>75</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>temp</span>.<span style=color:#a6e22e>width</span> <span style=color:#f92672>/</span> <span style=color:#a6e22e>temp</span>.<span style=color:#a6e22e>height</span>,
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>renderer</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>WebGLRenderer</span>();
+</span></span><span style=display:flex><span><span style=color:#a6e22e>renderer</span>.<span style=color:#a6e22e>setSize</span>(<span style=color:#a6e22e>temp</span>.<span style=color:#a6e22e>width</span>, <span style=color:#a6e22e>temp</span>.<span style=color:#a6e22e>height</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>cnt</span>.<span style=color:#a6e22e>appendChild</span>(<span style=color:#a6e22e>renderer</span>.<span style=color:#a6e22e>domElement</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>camera</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>z</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>4</span>;
+</span></span><span style=display:flex><span><span style=color:#a6e22e>renderer</span>.<span style=color:#a6e22e>render</span>(<span style=color:#a6e22e>scene</span>, <span style=color:#a6e22e>camera</span>);
+</span></span></code></pre></div><p>Notice that it renders the result not directly to <code>document.body</code> as usual <sup id=fnref:7><a href=#fn:7 class=footnote-ref role=doc-noteref>7</a></sup>, but in a <code>div</code> element instead, where this approach allows us to have more that than one elements in a HTML file.</p>
+<h2 id=next-1>next</h2>
+<p>There are some different paths to go as next step in exploring basic of three.js, e.g. understand scene in general <sup id=fnref:8><a href=#fn:8 class=footnote-ref role=doc-noteref>8</a></sup>, try other geometry in 2-d like ring, circle <sup id=fnref:9><a href=#fn:9 class=footnote-ref role=doc-noteref>9</a></sup> or in 3-d like sphere, cone, cylinder <sup id=fnref:10><a href=#fn:10 class=footnote-ref role=doc-noteref>10</a></sup>, camera positioning and coordinate system <sup id=fnref:11><a href=#fn:11 class=footnote-ref role=doc-noteref>11</a></sup>, FOV, aspect ratio, near and far clipping planes <sup id=fnref:12><a href=#fn:12 class=footnote-ref role=doc-noteref>12</a></sup>, or simply displaying 3-d models from various format <sup id=fnref:13><a href=#fn:13 class=footnote-ref role=doc-noteref>13</a></sup>, which requires certain class for only array of vertices <sup id=fnref:14><a href=#fn:14 class=footnote-ref role=doc-noteref>14</a></sup>.</p>
+<h2 id=refs>refs</h2>
+<div class=footnotes role=doc-endnotes>
+<hr>
+<ol>
+<li id=fn:1>
+<p>Nurfirda, Sparisoma Viridi, &ldquo;Single axis simple wind electricity generator&rdquo;, private discussion, 14 Dec 2026, url n/a.&#160;<a href=#fnref:1 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:2>
+<p>Nano Banana 3, &ldquo;Cranked Shaft Diagram&rdquo;, Gemini, 15 Dec 2026, url
+<a href=https://share.gemini.google/OkMHVxdnLyFX target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://share.gemini.google/OkMHVxdnLyFX <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261215].&#160;<a href=#fnref:2 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:3>
+<p>GPT-6, &ldquo;Recommend Three.js&rdquo;, ChatGPT, 14 Dec 2026, url
+<a href=https://chatgpt.com/share/6b206a07-c0bc-83ec-ae09-b0b8badaba9d target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b206a07-c0bc-83ec-ae09-b0b8badaba9d <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261215].&#160;<a href=#fnref:3 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:4>
+<p>GPT-6, &ldquo;Choosing Three.js Files&rdquo;, ChatGPT, 15 Dec 2026, url
+<a href=https://chatgpt.com/share/6b2083ba-9a24-83ec-a9bb-50d33cdf50b4 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b2083ba-9a24-83ec-a9bb-50d33cdf50b4 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261215].&#160;<a href=#fnref:4 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:5>
+<p>Gialuca Lomarco, &ldquo;Three.js Basic Scene Tutorial&rdquo;, Medium, 27 Dec 2023, url
+<a href=https://medium.com/p/b749c5516fc6 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://medium.com/p/b749c5516fc6 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261215].&#160;<a href=#fnref:5 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:6>
+<p>GPT-6, &ldquo;Fix Three.js Renderer&rdquo;, ChatGPT, 15 Dec 2026, url
+<a href=https://chatgpt.com/share/6b20aee0-1ea8-83ec-b527-83d408b7c8b8 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b20aee0-1ea8-83ec-b527-83d408b7c8b8 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261215].&#160;<a href=#fnref:6 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:7>
+<p>Sushil Sharma, &ldquo;Getting Started with Three.js: A Beginner’s Guide&rdquo;, Medium, 18 Sep 2024, url
+<a href=https://medium.com/p/b38f1c20849b target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://medium.com/p/b38f1c20849b <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261215].&#160;<a href=#fnref:7 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:8>
+<p>Pavel Laptev, &ldquo;Three.js for beginners&rdquo;, Medium, 19 Nov 2017, url
+<a href=https://medium.com/p/32ce451aabda target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://medium.com/p/32ce451aabda <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261215].&#160;<a href=#fnref:8 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:9>
+<p>Sara Tagarot Lacy, &ldquo;A Beginner’s Guide to Three.js: From Setup to Animation&rdquo;, Medium, 11 Oct 2025, url
+<a href=https://medium.com/p/a4aecd9ff4c7 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://medium.com/p/a4aecd9ff4c7 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261215].&#160;<a href=#fnref:9 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:10>
+<p>Nahuel Coppero, &ldquo;Three.js 101 : Hello World! (Part 1)&rdquo;, Medium, 20 Jan 2017, url
+<a href=http://medium.com/p/443207b1ebe1 target=_blank rel="nofollow noopener noreferrer">
+<span>
+http://medium.com/p/443207b1ebe1 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261215].&#160;<a href=#fnref:10 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:11>
+<p>Ertugrul Yaman, &ldquo;A Basic Look at 3D with Three.js&rdquo;, Medium, 23 Sep 2025, url
+<a href=http://medium.com/p/963814ef321d target=_blank rel="nofollow noopener noreferrer">
+<span>
+http://medium.com/p/963814ef321d <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261215].&#160;<a href=#fnref:11 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:12>
+<p>Daniel Waldow, &ldquo;Getting Started With Your First three.js Project: Part One — The Setup&rdquo;, Medium, 28 Mar 2021, url
+<a href=http://medium.com/p/17f18660aecc target=_blank rel="nofollow noopener noreferrer">
+<span>
+http://medium.com/p/17f18660aecc <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261215].&#160;<a href=#fnref:12 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:13>
+<p>Amresh Kumar, &ldquo;How to create a basic scene in three.js&rdquo;, Medium, 17 Dec 2022, url
+<a href=https://medium.com/p/123f7da14b21 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://medium.com/p/123f7da14b21 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261215].&#160;<a href=#fnref:13 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:14>
+<p>Josh Marinacci, &ldquo;Three JS Medium Skill Tutorials&rdquo;, Medium, 24 Sep 2018, url
+<a href=https://medium.com/p/a0780bd473d4 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://medium.com/p/a0780bd473d4 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261215].&#160;<a href=#fnref:14 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</main>
+<footer>
+<link rel=stylesheet href='/css/footer.css?v=1797380271'>
+<p>
+Copyright Sparisoma Viridi 2026<a href=/butiran/h2/ style=cursor:text>.</a>
+All rights reserved.
+Unless stated otherwise in a note.
+</p>
+</footer>
+</body>
+</html>
