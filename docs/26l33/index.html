@@ -16,7 +16,7 @@
 </head>
 <body>
 <header>
-<link rel=stylesheet href='/css/header.css?v=1797380271'>
+<link rel=stylesheet href='/css/header.css?v=1797395089'>
 <h1>endap</h1>
 <nav>
 <ul>
@@ -28,7 +28,7 @@
 </header>
 <main>
 <head>
-<link rel=stylesheet href='/css/notes.css?v=1797380271'>
+<link rel=stylesheet href='/css/notes.css?v=1797395089'>
 </head>
 <div class=note-container>
 <h1 class=note-title>
@@ -47,13 +47,13 @@ single-axis-obj three-js
 </div>
 </div>
 <div class=note-content>
-<p>It is second session in learning three.js continuing previous post
+<p>It is second session in learning three.js continuing
 <a href=/26l31/>
 <span>
 26l31
 </span>
 </a>
-.</p>
+&ndash; a previous post.</p>
 <script type=importmap>
 {"imports":{"three":"/js/three/0.187.0/three.module.min.js"}}
 </script>
@@ -73,28 +73,60 @@ const geometry1 = new THREE.CylinderGeometry(R1, R1, H1, NR1, NH1);
 
 const wireframe1 = new THREE.WireframeGeometry(geometry1);
 const lineMaterial1 = new THREE.LineBasicMaterial({
-  color: 0x4444ff,
+  color: 0x448844,
   transparent: true,
-  opacity: 0.5,
+  opacity: 0.4,
 });
 const cylinder1 = new THREE.LineSegments(wireframe1, lineMaterial1);
 
 const S2 = 3 * R1;
 const H2 = 4 * R1;
-const geometry2 = new THREE.BoxGeometry(S2, S2, H2);
+const geometry2 = new THREE.BoxGeometry(S2, H2, S2);
 
 const wireframe2 = new THREE.WireframeGeometry(geometry2);
 const lineMaterial2 = new THREE.LineBasicMaterial({
   color: 0x4444ff,
   transparent: true,
-  opacity: 0.5,
+  opacity: 0.8,
 });
 const box1 = new THREE.LineSegments(wireframe2, lineMaterial2);
+
+
+const Rmag = 1.5 * R1;
+const Hmag = 3 * R1;
+const NRmag = 12;
+const NHmag = 4;
+const geometry3 = new THREE.CylinderGeometry(Rmag, Rmag, Hmag, NRmag, NHmag);
+
+const wireframe3 = new THREE.WireframeGeometry(geometry3);
+const lineMaterial3 = new THREE.LineBasicMaterial({
+  color: 0xff4444,
+  transparent: true,
+  opacity: 0.3,
+});
+const mag1 = new THREE.LineSegments(wireframe3, lineMaterial3);
+const mag2 = new THREE.LineSegments(wireframe3, lineMaterial3);
+const mag3 = new THREE.LineSegments(wireframe3, lineMaterial3);
+const mag4 = new THREE.LineSegments(wireframe3, lineMaterial3);
+
+
+mag1.position.set(3*R1, 0, 0);
+mag1.rotation.set(0, 0, 0.5*Math.PI);
+
+mag2.position.set(0, 0, -3*R1);
+mag2.rotation.set(0.5*Math.PI, 0, 0);
+
+mag3.position.set(-3*R1, 0, 0);
+mag3.rotation.set(0, 0, 0.5*Math.PI);
+
+mag4.position.set(0, 0, 3*R1);
+mag4.rotation.set(0.5*Math.PI, 0, 0);
 
 
 scene.add(
   cylinder1,
   box1,
+  mag1, mag2, mag3, mag4,
 );
 
 const temp = {
@@ -109,18 +141,101 @@ const camera = new THREE.PerspectiveCamera(
 
 const renderer = new THREE.WebGLRenderer();
 renderer.setSize(temp.width, temp.height);
+renderer.domElement.style.cursor = 'grab';
+
 cnt.appendChild(renderer.domElement);
-camera.position.z = 2;
-renderer.render(scene, camera);
+
+
+let isDragging = false;
+let previousMouseX = 0;
+let previousMouseY = 0;
+
+let rotationX = 0.10 * Math.PI;
+let rotationY = 0.10 * Math.PI;
+
+const rotationSpeed = 0.005;
+const cameraDistance = 2;
+
+function updateCamera() {
+  camera.position.x = cameraDistance * Math.sin(rotationY) * Math.cos(rotationX);
+  camera.position.y = cameraDistance * Math.sin(rotationX);
+  camera.position.z = cameraDistance * Math.cos(rotationY) * Math.cos(rotationX);
+
+  camera.lookAt(0, 0, 0);
+}
+
+renderer.domElement.addEventListener('mousedown', (event) => {
+  isDragging = true;
+  previousMouseX = event.clientX;
+  previousMouseY = event.clientY;
+  
+  renderer.domElement.style.cursor = 'grabbing';
+});
+
+window.addEventListener('mouseup', () => {
+  isDragging = false;
+  
+  renderer.domElement.style.cursor = 'grab';
+});
+
+renderer.domElement.addEventListener('mousemove', (event) => {
+  if (!isDragging) return;
+
+  const deltaX = event.clientX - previousMouseX;
+  const deltaY = event.clientY - previousMouseY;
+
+  rotationY += deltaX * rotationSpeed;
+  rotationX += deltaY * rotationSpeed;
+
+  rotationX = Math.max(
+    -Math.PI / 2 + 0.01,
+    Math.min(Math.PI / 2 - 0.01, rotationX)
+  );
+
+  previousMouseX = event.clientX;
+  previousMouseY = event.clientY;
+
+  updateCamera();
+});
+
+updateCamera();
+
+function animate() {
+  requestAnimationFrame(animate);
+  renderer.render(scene, camera);
+}
+
+animate();
+
 
 </script>
 <p>Fig 1. A single-axis system.</p>
-<p>The system</p>
+<p>The system is simply a single-axis where all are attached to it and it rotates (later, not shown now) with rotation axis is in the shaft along its length.</p>
+<h2 id=notes>notes</h2>
+<ul>
+<li>Mouse control on the scene is obtained by feeding the initial code to a generative AI <sup id=fnref:1><a href=#fn:1 class=footnote-ref role=doc-noteref>1</a></sup>.</li>
+<li>Four cylinders are used representing pemanent magnet, where they should be translated and rotated accordingly [^gpt6_2026b].</li>
+</ul>
+<h2 id=refs>refs</h2>
+<div class=footnotes role=doc-endnotes>
+<hr>
+<ol>
+<li id=fn:1>
+<p>GPT-6, &ldquo;Add Mouse Camera Rotation&rdquo;, ChatGPT, 16 Dec 2026, url
+<a href=https://chatgpt.com/share/6b220b63-f380-83ec-9083-3413765c05ef target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b220b63-f380-83ec-9083-3413765c05ef <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261216].&#160;<a href=#fnref:1 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
 </div>
 </div>
 </main>
 <footer>
-<link rel=stylesheet href='/css/footer.css?v=1797380271'>
+<link rel=stylesheet href='/css/footer.css?v=1797395089'>
 <p>
 Copyright Sparisoma Viridi 2026<a href=/butiran/h2/ style=cursor:text>.</a>
 All rights reserved.
