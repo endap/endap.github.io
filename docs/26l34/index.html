@@ -1,0 +1,1032 @@
+<!doctype html><html lang=en-us dir=ltr>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width">
+<meta name=color-scheme content="light dark">
+<link rel=icon href=/favicon-32.png sizes=32x32 type=image/png>
+<link rel=icon href=/favicon-16.png sizes=16x16 type=image/png>
+<link rel=apple-touch-icon href=/icons/icon-192.png>
+<link rel=manifest href=/manifest.json>
+<meta name=theme-color content="#1a1a1a">
+<title>wind-to-electricity design-2 | endap</title>
+<link rel=stylesheet href=/css/main.min.3edce66c97b8f383e9941a14e20ba8782512be3ccf00e02c7baae10aefc1d275.css integrity="sha256-PtzmbJe484PplBoU4guoeCUSvjzPAOAse6rhCu/B0nU=" crossorigin=anonymous>
+<link rel=stylesheet href=/css/ca.min.c39f7021597be65b2ee903490e88bb947ae403938a97e0e5ecab7677a74028bd.css integrity="sha256-w59wIVl75lsu6QNJDoi7lHrkA5OKl+Dl7Kt2d6dAKL0=" crossorigin=anonymous>
+<script src=/js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js integrity="sha256-I80MfYNyY7nq65buLZzPopadqj+gD6HB/ocBqbhyUaE=" crossorigin=anonymous></script>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css>
+</head>
+<body>
+<header>
+<link rel=stylesheet href='/css/header.css?v=1797434530'>
+<h1>endap</h1>
+<nav>
+<ul>
+<li>
+<a href=/>Home</a>
+</li>
+</ul>
+</nav>
+</header>
+<main>
+<head>
+<link rel=stylesheet href='/css/notes.css?v=1797434530'>
+</head>
+<div class=note-container>
+<h1 class=note-title>
+wind-to-electricity design-2
+</h1>
+<div class=info-after-title>
+<ul class=authors-container>
+<li class=author>
+<a href=https://endap.github.io/authors/viridi/>Sparisoma Viridi</a>
+</li>
+<li class=author>
+<a href=https://endap.github.io/authors/nurfirda/>Nurfirda</a>
+</li>
+</ul>
+<div class=date-reading-time-edit>
+<time datetime="2026-12-16T17:26:32 07:00">16 Dec 2026</time>
+&#183;
+7 mins read
+</div>
+</div>
+<div class=note-content>
+<p>This is second design of kinetic energy to electricity conversion system. Source of kinetic energy is water for the first design, while it is wind for the second design. The former uses krankshaft while the later does not. Related information might be in
+<a href=/26l31/>
+<span>
+26l31
+</span>
+</a>
+and
+<a href=/26l33/>
+<span>
+26l33
+</span>
+</a>
+available for further reading.</p>
+<h2 id=design>design</h2>
+<p>There are two main parts of the system, which are rotor and stators as recommended <sup id=fnref:1><a href=#fn:1 class=footnote-ref role=doc-noteref>1</a></sup>. Rotor consists of shaft, magnet rotor assembly, and turbine rotor assembly <sup id=fnref:2><a href=#fn:2 class=footnote-ref role=doc-noteref>2</a></sup>. Turbine blade has the form of a hemisphere drawn using half of sphere shell <sup id=fnref:3><a href=#fn:3 class=footnote-ref role=doc-noteref>3</a></sup>. There are base plate and cap plate, which are connected via four vertical bars <sup id=fnref:4><a href=#fn:4 class=footnote-ref role=doc-noteref>4</a></sup>, which are knonw as stator support pillars <sup id=fnref:5><a href=#fn:5 class=footnote-ref role=doc-noteref>5</a></sup>.</p>
+<script type=importmap>
+{"imports":{"three":"/js/three/0.187.0/three.module.min.js"}}
+</script>
+<div id=cnt></div>
+<script type=module>
+  
+/* functions and classes */
+function updateCamera() {
+  camera.position.x = cameraDistance * Math.sin(rotationY) * Math.cos(rotationX);
+  camera.position.y = cameraDistance * Math.sin(rotationX);
+  camera.position.z = cameraDistance * Math.cos(rotationY) * Math.cos(rotationX);
+
+  camera.lookAt(0, 0, 0);
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  
+  rotateRotor();
+  
+  renderer.render(scene, camera);
+}
+
+function rotateRotor() {
+  thetaY += dThetaY;
+  rotor.rotation.set(0, thetaY, 0);
+}
+
+class HelixCurve extends THREE.Curve {
+
+    constructor(radius, height, turns) {
+        super();
+
+        this.radius = radius;
+        this.height = height;
+        this.turns = turns;
+    }
+
+    getPoint(t) {
+        const angle = t * this.turns * Math.PI * 2;
+
+        return new THREE.Vector3(
+            this.radius * Math.cos(angle),
+            this.height * t,
+            this.radius * Math.sin(angle)
+        );
+    }
+}
+
+
+/* initialization */
+import * as THREE from 'three'
+
+cnt.dim = {
+  width: 320,
+  height: 480,
+};
+
+const renderer = new THREE.WebGLRenderer();
+renderer.setSize(cnt.dim.width, cnt.dim.height);
+renderer.domElement.style.cursor = 'grab';
+
+cnt.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x101020);
+
+
+/* shaft */
+const shaftRadius = 0.01;
+const shaftHeight = 1;
+const shaftRadialSegments = 12;
+const shaftHeightSegments = 4;
+
+const geometry1 = new THREE.CylinderGeometry(
+  shaftRadius,
+  shaftRadius,
+  shaftHeight,
+  shaftRadialSegments,
+  shaftHeightSegments,
+);
+
+const wireframe1 = new THREE.WireframeGeometry(geometry1);
+const lineMaterial1 = new THREE.LineBasicMaterial({
+  color: 0x448844,
+  transparent: true,
+  opacity: 0.5,
+});
+const shaft = new THREE.LineSegments(wireframe1, lineMaterial1);
+
+
+/* magnet holder */
+const magnetHolderSize = 4 * shaftRadius;
+const magnetHolderHeight = 4 * shaftRadius;
+const geometry2 = new THREE.BoxGeometry(
+  magnetHolderSize,
+  magnetHolderHeight,
+  magnetHolderSize
+);
+
+const wireframe2 = new THREE.WireframeGeometry(geometry2);
+const lineMaterial2 = new THREE.LineBasicMaterial({
+  color: 0x4444ff,
+  transparent: true,
+  opacity: 0.8,
+});
+const magnetHolder = new THREE.LineSegments(wireframe2, lineMaterial2);
+
+
+/* magnets */
+const magnetRadius = 1.5 * shaftRadius;
+const magnetHeight = 3 * shaftRadius;
+const magnetRadiusSegments = 12;
+const magnetHeightSegments = 4;
+const geometry3 = new THREE.CylinderGeometry(
+  magnetRadius,
+  magnetRadius,
+  magnetHeight,
+  magnetRadiusSegments,
+  magnetHeightSegments
+);
+
+const wireframe3 = new THREE.WireframeGeometry(geometry3);
+const lineMaterial3 = new THREE.LineBasicMaterial({
+  color: 0xff4444,
+  transparent: true,
+  opacity: 0.3,
+});
+const magnet1 = new THREE.LineSegments(wireframe3, lineMaterial3);
+const magnet2 = new THREE.LineSegments(wireframe3, lineMaterial3);
+const magnet3 = new THREE.LineSegments(wireframe3, lineMaterial3);
+const magnet4 = new THREE.LineSegments(wireframe3, lineMaterial3);
+
+magnet1.position.set(magnetHolderHeight, 0, 0);
+magnet1.rotation.set(0, 0, 0.5*Math.PI);
+
+magnet2.position.set(0, 0, -magnetHolderHeight);
+magnet2.rotation.set(0.5*Math.PI, 0, 0);
+
+magnet3.position.set(-magnetHolderHeight, 0, 0);
+magnet3.rotation.set(0, 0, 0.5*Math.PI);
+
+magnet4.position.set(0, 0, magnetHolderHeight);
+magnet4.rotation.set(0.5*Math.PI, 0, 0);
+
+
+/ * magnet rotor assembly */
+const magnetRotorAssembly = new THREE.Group();
+magnetRotorAssembly.add(
+  magnetHolder,
+  magnet1, magnet2, magnet3, magnet4,
+);
+magnetRotorAssembly.position.y = -0.5 * shaftHeight;
+
+
+/* blade holder */
+const bladeHolderSize = 5 * shaftRadius;
+const bladeHolderHeight = 5 * shaftRadius;
+const geometry4 = new THREE.BoxGeometry(
+  bladeHolderSize,
+  bladeHolderHeight,
+  bladeHolderSize,
+);
+
+const wireframe4 = new THREE.WireframeGeometry(geometry4);
+const lineMaterial4 = new THREE.LineBasicMaterial({
+  color: 0x4444ff,
+  transparent: true,
+  opacity: 0.8,
+});
+const bladeHolder = new THREE.LineSegments(wireframe4, lineMaterial4);
+
+
+/* hemispherical blades */
+const bladeRadius = 0.05;
+const bladeWidthSegments = 16;
+const bladeHeightSegments = 8;
+const geometry5 = new THREE.SphereGeometry(
+  bladeRadius,
+  bladeWidthSegments,
+  bladeHeightSegments,
+  0, 2 * Math.PI,
+  0, 0.5 * Math.PI,
+);
+
+const wireframe5 = new THREE.WireframeGeometry(geometry5);
+const lineMaterial5 = new THREE.LineBasicMaterial({
+  color: 0x00ff00,
+  transparent: true,
+  opacity: 0.3,
+});
+const blade1 = new THREE.LineSegments(wireframe5, lineMaterial5);
+const blade2 = new THREE.LineSegments(wireframe5, lineMaterial5);
+const blade3 = new THREE.LineSegments(wireframe5, lineMaterial5);
+const blade4 = new THREE.LineSegments(wireframe5, lineMaterial5);
+
+blade1.position.x = (0.5 * bladeHolderSize + bladeRadius);
+blade1.rotation.x = -Math.PI * 0.5;
+
+blade2.position.z = -(0.5 * bladeHolderSize + bladeRadius);
+blade2.rotation.z = Math.PI * 0.5;
+
+blade3.position.x = -(0.5 * bladeHolderSize + bladeRadius);
+blade3.rotation.x = Math.PI * 0.5;
+
+blade4.position.z = (0.5 * bladeHolderSize + bladeRadius);
+blade4.rotation.z = -Math.PI * 0.5;
+
+
+/* turbine rotor assebmly */
+const turbineRotorAssembly = new THREE.Group();
+turbineRotorAssembly.add(
+  bladeHolder,
+  blade1, blade2, blade3, blade4
+);
+turbineRotorAssembly.position.y = 0.5 * shaftHeight - bladeHolderHeight;
+
+
+/* rotor */
+const rotor = new THREE.Group();
+rotor.add(
+  shaft,
+  magnetRotorAssembly,
+  turbineRotorAssembly,
+);
+
+
+/* coils */
+const coilRadius = magnetRadius;
+const coilHeight = 1.5 * magnetHeight;
+const coilTurns = 12;
+const curve = new HelixCurve(magnetRadius, coilHeight, coilTurns);
+
+const geometry6 = new THREE.TubeGeometry(
+    curve,
+    500,
+    0.005,
+    12,
+    false
+);
+
+const wireframe6 = new THREE.WireframeGeometry(geometry6);
+const lineMaterial6 = new THREE.LineBasicMaterial({
+  color: 0xffff44,
+  transparent: true,
+  opacity: 0.3,
+});
+
+const coil1 = new THREE.LineSegments(wireframe6, lineMaterial6);
+const coil2 = new THREE.LineSegments(wireframe6, lineMaterial6);
+const coil3 = new THREE.LineSegments(wireframe6, lineMaterial6);
+const coil4 = new THREE.LineSegments(wireframe6, lineMaterial6);
+
+coil1.position.set(12 * shaftRadius, 0, 0);
+coil1.rotation.set(0, 0, 0.5 * Math.PI);
+
+coil2.position.set(0, 0, -12 * shaftRadius);
+coil2.rotation.set(0.5 * Math.PI, 0, 0);
+
+coil3.position.set(-12 * shaftRadius, 0, 0);
+coil3.rotation.set(0, 0, -0.5 * Math.PI);
+
+coil4.position.set(0, 0, 12 * shaftRadius);
+coil4.rotation.set(-0.5 * Math.PI, 0, 0);
+
+
+/* coil stator assembly */
+const coilStatorAssembly = new THREE.Group();
+coilStatorAssembly.add(
+  coil1, coil2, coil3, coil4,
+);
+coilStatorAssembly.position.y = -0.5 * shaftHeight;
+
+
+/* stator plates */
+const statorBaseSize = 4 * (magnetHolderSize + magnetHeight + coilHeight);
+const statorBaseHeight = 2 * magnetRadius;
+const geometry7 = new THREE.BoxGeometry(
+  statorBaseSize,
+  statorBaseHeight,
+  statorBaseSize,
+);
+
+const wireframe7 = new THREE.WireframeGeometry(geometry7);
+const lineMaterial7 = new THREE.LineBasicMaterial({
+  color: 0x4444ff,
+  transparent: true,
+  opacity: 0.8,
+});
+
+const statorBasePlate = new THREE.LineSegments(wireframe7, lineMaterial7);
+statorBasePlate.position.y = -(0.5 * shaftHeight + 2 * coilRadius);
+
+const statorTopPlate = new THREE.LineSegments(wireframe7, lineMaterial7);
+statorTopPlate.position.y = 0.2 * shaftHeight;
+
+const statorMiddlePlate = new THREE.LineSegments(wireframe7, lineMaterial7);
+statorMiddlePlate.position.y = -0.1 * shaftHeight;
+
+
+/* stator support pillars */
+const pillarRadius = 0.01;
+const pillarHeight = 0.75;
+const pillarRadialSegments = 12;
+const pillarHeightSegments = 4;
+
+const geometry8 = new THREE.CylinderGeometry(
+  pillarRadius,
+  pillarRadius,
+  pillarHeight,
+  pillarRadialSegments,
+  pillarHeightSegments,
+);
+
+const wireframe8 = new THREE.WireframeGeometry(geometry8);
+const lineMaterial8 = new THREE.LineBasicMaterial({
+  color: 0x884488,
+  transparent: true,
+  opacity: 0.2,
+});
+const pillar1 = new THREE.LineSegments(wireframe8, lineMaterial8);
+const pillar2 = new THREE.LineSegments(wireframe8, lineMaterial8);
+const pillar3 = new THREE.LineSegments(wireframe8, lineMaterial8);
+const pillar4 = new THREE.LineSegments(wireframe8, lineMaterial8);
+
+pillar1.position.x = 0.45 * statorBaseSize;
+pillar1.position.y = -0.35 * statorBaseSize;
+pillar1.position.z = 0.45 * statorBaseSize;
+
+pillar2.position.x = 0.45 * statorBaseSize;
+pillar2.position.y = -0.35 * statorBaseSize;
+pillar2.position.z = -0.45 * statorBaseSize;
+
+pillar3.position.x = -0.45 * statorBaseSize;
+pillar3.position.y = -0.35 * statorBaseSize;
+pillar3.position.z = -0.45 * statorBaseSize;
+
+pillar4.position.x = -0.45 * statorBaseSize;
+pillar4.position.y = -0.35 * statorBaseSize;
+pillar4.position.z = 0.45 * statorBaseSize;
+
+
+/* stator shaft holder */
+const statorHolderRadius = 0.03;
+const statorHolderHeight = 0.05;
+const statorHolderRadialSegments = 12;
+const statorHolderHeightSegments = 4;
+
+const geometry9 = new THREE.CylinderGeometry(
+  statorHolderRadius,
+  statorHolderRadius,
+  statorHolderHeight,
+  statorHolderRadialSegments,
+  statorHolderHeightSegments,
+);
+
+const wireframe9 = new THREE.WireframeGeometry(geometry9);
+const lineMaterial9 = new THREE.LineBasicMaterial({
+  color: 0x888844,
+  transparent: true,
+  opacity: 0.5,
+});
+
+const statorTopShaftHolder = new THREE.LineSegments(wireframe9, lineMaterial9);
+statorTopShaftHolder.position.y =  0.18 * shaftHeight;
+
+const statorMiddleShaftHolder = new THREE.LineSegments(wireframe9, lineMaterial9);
+statorMiddleShaftHolder.position.y =  -0.10 * shaftHeight;
+
+
+/* stator */
+const stator = new THREE.Group();
+stator.add(
+  coilStatorAssembly,
+  statorBasePlate,
+  statorMiddlePlate,
+  statorTopPlate,
+  pillar1, pillar2, pillar3, pillar4,
+  statorTopShaftHolder,
+  statorMiddleShaftHolder,
+);
+
+
+/* scene */
+scene.add(
+  rotor,
+  stator,
+);
+
+
+/* camera */
+const camera = new THREE.PerspectiveCamera(
+  75,
+  cnt.dim.width / cnt.dim.height,
+);
+
+
+/* parameters */
+let isDragging = false;
+let previousMouseX = 0;
+let previousMouseY = 0;
+
+let rotationX = 0.10 * Math.PI;
+let rotationY = 0.10 * Math.PI;
+
+const rotationSpeed = 0.005;
+const cameraDistance = 1;
+
+let thetaY = 0;
+const dThetaY = 0.01 * Math.PI;
+
+
+/* events */
+renderer.domElement.addEventListener('mousedown', (event) => {
+  isDragging = true;
+  previousMouseX = event.clientX;
+  previousMouseY = event.clientY;
+  
+  renderer.domElement.style.cursor = 'grabbing';
+});
+
+window.addEventListener('mouseup', () => {
+  isDragging = false;
+  
+  renderer.domElement.style.cursor = 'grab';
+});
+
+renderer.domElement.addEventListener('mousemove', (event) => {
+  if (!isDragging) return;
+  const deltaX = event.clientX - previousMouseX;
+  const deltaY = event.clientY - previousMouseY;
+
+  rotationY += deltaX * rotationSpeed;
+  rotationX += deltaY * rotationSpeed;
+
+  rotationX = Math.max(
+    -Math.PI / 2 + 0.01,
+    Math.min(Math.PI / 2 - 0.01, rotationX)
+  );
+
+  previousMouseX = event.clientX;
+  previousMouseY = event.clientY;
+
+  updateCamera();
+});
+
+
+/* animation */
+updateCamera();
+animate();
+
+</script>
+<p>Fig 1. Wind to electricity conversion system with single axis.</p>
+<p>Illustration of the system might be oversimplified and require some modifications when tested experimentally, where those information will be archived in other post related to this one.</p>
+<h2 id=code>code</h2>
+<p>Required code to produce Fig 1 is as follows.</p>
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-js data-lang=js><span style=display:flex><span><span style=color:#75715e>/* functions and classes */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>function</span> <span style=color:#a6e22e>updateCamera</span>() {
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>camera</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>x</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>cameraDistance</span> <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>sin</span>(<span style=color:#a6e22e>rotationY</span>) <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>cos</span>(<span style=color:#a6e22e>rotationX</span>);
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>camera</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>y</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>cameraDistance</span> <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>sin</span>(<span style=color:#a6e22e>rotationX</span>);
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>camera</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>z</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>cameraDistance</span> <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>cos</span>(<span style=color:#a6e22e>rotationY</span>) <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>cos</span>(<span style=color:#a6e22e>rotationX</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>camera</span>.<span style=color:#a6e22e>lookAt</span>(<span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>);
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>function</span> <span style=color:#a6e22e>animate</span>() {
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>requestAnimationFrame</span>(<span style=color:#a6e22e>animate</span>);
+</span></span><span style=display:flex><span>  
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>rotateRotor</span>();
+</span></span><span style=display:flex><span>  
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>renderer</span>.<span style=color:#a6e22e>render</span>(<span style=color:#a6e22e>scene</span>, <span style=color:#a6e22e>camera</span>);
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>function</span> <span style=color:#a6e22e>rotateRotor</span>() {
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>thetaY</span> <span style=color:#f92672>+=</span> <span style=color:#a6e22e>dThetaY</span>;
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>rotor</span>.<span style=color:#a6e22e>rotation</span>.<span style=color:#a6e22e>set</span>(<span style=color:#ae81ff>0</span>, <span style=color:#a6e22e>thetaY</span>, <span style=color:#ae81ff>0</span>);
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>class</span> <span style=color:#a6e22e>HelixCurve</span> <span style=color:#66d9ef>extends</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>Curve</span> {
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>constructor</span>(<span style=color:#a6e22e>radius</span>, <span style=color:#a6e22e>height</span>, <span style=color:#a6e22e>turns</span>) {
+</span></span><span style=display:flex><span>        <span style=color:#66d9ef>super</span>();
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>        <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>radius</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>radius</span>;
+</span></span><span style=display:flex><span>        <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>height</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>height</span>;
+</span></span><span style=display:flex><span>        <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>turns</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>turns</span>;
+</span></span><span style=display:flex><span>    }
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>getPoint</span>(<span style=color:#a6e22e>t</span>) {
+</span></span><span style=display:flex><span>        <span style=color:#66d9ef>const</span> <span style=color:#a6e22e>angle</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>t</span> <span style=color:#f92672>*</span> <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>turns</span> <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>PI</span> <span style=color:#f92672>*</span> <span style=color:#ae81ff>2</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>        <span style=color:#66d9ef>return</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>Vector3</span>(
+</span></span><span style=display:flex><span>            <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>radius</span> <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>cos</span>(<span style=color:#a6e22e>angle</span>),
+</span></span><span style=display:flex><span>            <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>height</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>t</span>,
+</span></span><span style=display:flex><span>            <span style=color:#66d9ef>this</span>.<span style=color:#a6e22e>radius</span> <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>sin</span>(<span style=color:#a6e22e>angle</span>)
+</span></span><span style=display:flex><span>        );
+</span></span><span style=display:flex><span>    }
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* initialization */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>import</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>as</span> <span style=color:#a6e22e>THREE</span> <span style=color:#a6e22e>from</span> <span style=color:#e6db74>&#39;three&#39;</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>cnt</span>.<span style=color:#a6e22e>dim</span> <span style=color:#f92672>=</span> {
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>width</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>320</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>height</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>480</span>,
+</span></span><span style=display:flex><span>};
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>renderer</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>WebGLRenderer</span>();
+</span></span><span style=display:flex><span><span style=color:#a6e22e>renderer</span>.<span style=color:#a6e22e>setSize</span>(<span style=color:#a6e22e>cnt</span>.<span style=color:#a6e22e>dim</span>.<span style=color:#a6e22e>width</span>, <span style=color:#a6e22e>cnt</span>.<span style=color:#a6e22e>dim</span>.<span style=color:#a6e22e>height</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>renderer</span>.<span style=color:#a6e22e>domElement</span>.<span style=color:#a6e22e>style</span>.<span style=color:#a6e22e>cursor</span> <span style=color:#f92672>=</span> <span style=color:#e6db74>&#39;grab&#39;</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>cnt</span>.<span style=color:#a6e22e>appendChild</span>(<span style=color:#a6e22e>renderer</span>.<span style=color:#a6e22e>domElement</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>scene</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>Scene</span>();
+</span></span><span style=display:flex><span><span style=color:#a6e22e>scene</span>.<span style=color:#a6e22e>background</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>Color</span>(<span style=color:#ae81ff>0x101020</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* shaft */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>shaftRadius</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.01</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>shaftHeight</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>1</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>shaftRadialSegments</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>12</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>shaftHeightSegments</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>4</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>geometry1</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>CylinderGeometry</span>(
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>shaftRadius</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>shaftRadius</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>shaftHeight</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>shaftRadialSegments</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>shaftHeightSegments</span>,
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>wireframe1</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>WireframeGeometry</span>(<span style=color:#a6e22e>geometry1</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>lineMaterial1</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineBasicMaterial</span>({
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>color</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0x448844</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>transparent</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>true</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>opacity</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0.5</span>,
+</span></span><span style=display:flex><span>});
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>shaft</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe1</span>, <span style=color:#a6e22e>lineMaterial1</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* magnet holder */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>magnetHolderSize</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>4</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftRadius</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>magnetHolderHeight</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>4</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftRadius</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>geometry2</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>BoxGeometry</span>(
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>magnetHolderSize</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>magnetHolderHeight</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>magnetHolderSize</span>
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>wireframe2</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>WireframeGeometry</span>(<span style=color:#a6e22e>geometry2</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>lineMaterial2</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineBasicMaterial</span>({
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>color</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0x4444ff</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>transparent</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>true</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>opacity</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0.8</span>,
+</span></span><span style=display:flex><span>});
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>magnetHolder</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe2</span>, <span style=color:#a6e22e>lineMaterial2</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* magnets */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>magnetRadius</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>1.5</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftRadius</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>magnetHeight</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>3</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftRadius</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>magnetRadiusSegments</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>12</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>magnetHeightSegments</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>4</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>geometry3</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>CylinderGeometry</span>(
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>magnetRadius</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>magnetRadius</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>magnetHeight</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>magnetRadiusSegments</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>magnetHeightSegments</span>
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>wireframe3</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>WireframeGeometry</span>(<span style=color:#a6e22e>geometry3</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>lineMaterial3</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineBasicMaterial</span>({
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>color</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0xff4444</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>transparent</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>true</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>opacity</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0.3</span>,
+</span></span><span style=display:flex><span>});
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>magnet1</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe3</span>, <span style=color:#a6e22e>lineMaterial3</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>magnet2</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe3</span>, <span style=color:#a6e22e>lineMaterial3</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>magnet3</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe3</span>, <span style=color:#a6e22e>lineMaterial3</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>magnet4</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe3</span>, <span style=color:#a6e22e>lineMaterial3</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>magnet1</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>set</span>(<span style=color:#a6e22e>magnetHolderHeight</span>, <span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>magnet1</span>.<span style=color:#a6e22e>rotation</span>.<span style=color:#a6e22e>set</span>(<span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0.5</span><span style=color:#f92672>*</span>Math.<span style=color:#a6e22e>PI</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>magnet2</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>set</span>(<span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>, <span style=color:#f92672>-</span><span style=color:#a6e22e>magnetHolderHeight</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>magnet2</span>.<span style=color:#a6e22e>rotation</span>.<span style=color:#a6e22e>set</span>(<span style=color:#ae81ff>0.5</span><span style=color:#f92672>*</span>Math.<span style=color:#a6e22e>PI</span>, <span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>magnet3</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>set</span>(<span style=color:#f92672>-</span><span style=color:#a6e22e>magnetHolderHeight</span>, <span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>magnet3</span>.<span style=color:#a6e22e>rotation</span>.<span style=color:#a6e22e>set</span>(<span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0.5</span><span style=color:#f92672>*</span>Math.<span style=color:#a6e22e>PI</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>magnet4</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>set</span>(<span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>, <span style=color:#a6e22e>magnetHolderHeight</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>magnet4</span>.<span style=color:#a6e22e>rotation</span>.<span style=color:#a6e22e>set</span>(<span style=color:#ae81ff>0.5</span><span style=color:#f92672>*</span>Math.<span style=color:#a6e22e>PI</span>, <span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#e6db74>/ * magnet rotor assembly */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>magnetRotorAssembly</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>Group</span>();
+</span></span><span style=display:flex><span><span style=color:#a6e22e>magnetRotorAssembly</span>.<span style=color:#a6e22e>add</span>(
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>magnetHolder</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>magnet1</span>, <span style=color:#a6e22e>magnet2</span>, <span style=color:#a6e22e>magnet3</span>, <span style=color:#a6e22e>magnet4</span>,
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>magnetRotorAssembly</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>y</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span><span style=color:#ae81ff>0.5</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftHeight</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* blade holder */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>bladeHolderSize</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>5</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftRadius</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>bladeHolderHeight</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>5</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftRadius</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>geometry4</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>BoxGeometry</span>(
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>bladeHolderSize</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>bladeHolderHeight</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>bladeHolderSize</span>,
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>wireframe4</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>WireframeGeometry</span>(<span style=color:#a6e22e>geometry4</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>lineMaterial4</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineBasicMaterial</span>({
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>color</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0x4444ff</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>transparent</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>true</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>opacity</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0.8</span>,
+</span></span><span style=display:flex><span>});
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>bladeHolder</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe4</span>, <span style=color:#a6e22e>lineMaterial4</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* hemispherical blades */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>bladeRadius</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.05</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>bladeWidthSegments</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>16</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>bladeHeightSegments</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>8</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>geometry5</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>SphereGeometry</span>(
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>bladeRadius</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>bladeWidthSegments</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>bladeHeightSegments</span>,
+</span></span><span style=display:flex><span>  <span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>2</span> <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>PI</span>,
+</span></span><span style=display:flex><span>  <span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0.5</span> <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>PI</span>,
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>wireframe5</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>WireframeGeometry</span>(<span style=color:#a6e22e>geometry5</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>lineMaterial5</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineBasicMaterial</span>({
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>color</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0x00ff00</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>transparent</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>true</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>opacity</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0.3</span>,
+</span></span><span style=display:flex><span>});
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>blade1</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe5</span>, <span style=color:#a6e22e>lineMaterial5</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>blade2</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe5</span>, <span style=color:#a6e22e>lineMaterial5</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>blade3</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe5</span>, <span style=color:#a6e22e>lineMaterial5</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>blade4</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe5</span>, <span style=color:#a6e22e>lineMaterial5</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>blade1</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>x</span> <span style=color:#f92672>=</span> (<span style=color:#ae81ff>0.5</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>bladeHolderSize</span> <span style=color:#f92672>+</span> <span style=color:#a6e22e>bladeRadius</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>blade1</span>.<span style=color:#a6e22e>rotation</span>.<span style=color:#a6e22e>x</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span>Math.<span style=color:#a6e22e>PI</span> <span style=color:#f92672>*</span> <span style=color:#ae81ff>0.5</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>blade2</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>z</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span>(<span style=color:#ae81ff>0.5</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>bladeHolderSize</span> <span style=color:#f92672>+</span> <span style=color:#a6e22e>bladeRadius</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>blade2</span>.<span style=color:#a6e22e>rotation</span>.<span style=color:#a6e22e>z</span> <span style=color:#f92672>=</span> Math.<span style=color:#a6e22e>PI</span> <span style=color:#f92672>*</span> <span style=color:#ae81ff>0.5</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>blade3</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>x</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span>(<span style=color:#ae81ff>0.5</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>bladeHolderSize</span> <span style=color:#f92672>+</span> <span style=color:#a6e22e>bladeRadius</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>blade3</span>.<span style=color:#a6e22e>rotation</span>.<span style=color:#a6e22e>x</span> <span style=color:#f92672>=</span> Math.<span style=color:#a6e22e>PI</span> <span style=color:#f92672>*</span> <span style=color:#ae81ff>0.5</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>blade4</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>z</span> <span style=color:#f92672>=</span> (<span style=color:#ae81ff>0.5</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>bladeHolderSize</span> <span style=color:#f92672>+</span> <span style=color:#a6e22e>bladeRadius</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>blade4</span>.<span style=color:#a6e22e>rotation</span>.<span style=color:#a6e22e>z</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span>Math.<span style=color:#a6e22e>PI</span> <span style=color:#f92672>*</span> <span style=color:#ae81ff>0.5</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* turbine rotor assebmly */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>turbineRotorAssembly</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>Group</span>();
+</span></span><span style=display:flex><span><span style=color:#a6e22e>turbineRotorAssembly</span>.<span style=color:#a6e22e>add</span>(
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>bladeHolder</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>blade1</span>, <span style=color:#a6e22e>blade2</span>, <span style=color:#a6e22e>blade3</span>, <span style=color:#a6e22e>blade4</span>
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>turbineRotorAssembly</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>y</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.5</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftHeight</span> <span style=color:#f92672>-</span> <span style=color:#a6e22e>bladeHolderHeight</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* rotor */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>rotor</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>Group</span>();
+</span></span><span style=display:flex><span><span style=color:#a6e22e>rotor</span>.<span style=color:#a6e22e>add</span>(
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>shaft</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>magnetRotorAssembly</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>turbineRotorAssembly</span>,
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* coils */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>coilRadius</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>magnetRadius</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>coilHeight</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>1.5</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>magnetHeight</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>coilTurns</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>12</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>curve</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>HelixCurve</span>(<span style=color:#a6e22e>magnetRadius</span>, <span style=color:#a6e22e>coilHeight</span>, <span style=color:#a6e22e>coilTurns</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>geometry6</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>TubeGeometry</span>(
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>curve</span>,
+</span></span><span style=display:flex><span>    <span style=color:#ae81ff>500</span>,
+</span></span><span style=display:flex><span>    <span style=color:#ae81ff>0.005</span>,
+</span></span><span style=display:flex><span>    <span style=color:#ae81ff>12</span>,
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>false</span>
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>wireframe6</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>WireframeGeometry</span>(<span style=color:#a6e22e>geometry6</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>lineMaterial6</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineBasicMaterial</span>({
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>color</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0xffff44</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>transparent</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>true</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>opacity</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0.3</span>,
+</span></span><span style=display:flex><span>});
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>coil1</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe6</span>, <span style=color:#a6e22e>lineMaterial6</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>coil2</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe6</span>, <span style=color:#a6e22e>lineMaterial6</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>coil3</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe6</span>, <span style=color:#a6e22e>lineMaterial6</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>coil4</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe6</span>, <span style=color:#a6e22e>lineMaterial6</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>coil1</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>set</span>(<span style=color:#ae81ff>12</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftRadius</span>, <span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>coil1</span>.<span style=color:#a6e22e>rotation</span>.<span style=color:#a6e22e>set</span>(<span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0.5</span> <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>PI</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>coil2</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>set</span>(<span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>, <span style=color:#f92672>-</span><span style=color:#ae81ff>12</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftRadius</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>coil2</span>.<span style=color:#a6e22e>rotation</span>.<span style=color:#a6e22e>set</span>(<span style=color:#ae81ff>0.5</span> <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>PI</span>, <span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>coil3</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>set</span>(<span style=color:#f92672>-</span><span style=color:#ae81ff>12</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftRadius</span>, <span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>coil3</span>.<span style=color:#a6e22e>rotation</span>.<span style=color:#a6e22e>set</span>(<span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>, <span style=color:#f92672>-</span><span style=color:#ae81ff>0.5</span> <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>PI</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>coil4</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>set</span>(<span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>12</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftRadius</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>coil4</span>.<span style=color:#a6e22e>rotation</span>.<span style=color:#a6e22e>set</span>(<span style=color:#f92672>-</span><span style=color:#ae81ff>0.5</span> <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>PI</span>, <span style=color:#ae81ff>0</span>, <span style=color:#ae81ff>0</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* coil stator assembly */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>coilStatorAssembly</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>Group</span>();
+</span></span><span style=display:flex><span><span style=color:#a6e22e>coilStatorAssembly</span>.<span style=color:#a6e22e>add</span>(
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>coil1</span>, <span style=color:#a6e22e>coil2</span>, <span style=color:#a6e22e>coil3</span>, <span style=color:#a6e22e>coil4</span>,
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>coilStatorAssembly</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>y</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span><span style=color:#ae81ff>0.5</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftHeight</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* stator plates */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>statorBaseSize</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>4</span> <span style=color:#f92672>*</span> (<span style=color:#a6e22e>magnetHolderSize</span> <span style=color:#f92672>+</span> <span style=color:#a6e22e>magnetHeight</span> <span style=color:#f92672>+</span> <span style=color:#a6e22e>coilHeight</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>statorBaseHeight</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>2</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>magnetRadius</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>geometry7</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>BoxGeometry</span>(
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>statorBaseSize</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>statorBaseHeight</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>statorBaseSize</span>,
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>wireframe7</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>WireframeGeometry</span>(<span style=color:#a6e22e>geometry7</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>lineMaterial7</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineBasicMaterial</span>({
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>color</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0x4444ff</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>transparent</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>true</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>opacity</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0.8</span>,
+</span></span><span style=display:flex><span>});
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>statorBasePlate</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe7</span>, <span style=color:#a6e22e>lineMaterial7</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>statorBasePlate</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>y</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span>(<span style=color:#ae81ff>0.5</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftHeight</span> <span style=color:#f92672>+</span> <span style=color:#ae81ff>2</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>coilRadius</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>statorTopPlate</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe7</span>, <span style=color:#a6e22e>lineMaterial7</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>statorTopPlate</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>y</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.2</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftHeight</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>statorMiddlePlate</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe7</span>, <span style=color:#a6e22e>lineMaterial7</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>statorMiddlePlate</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>y</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span><span style=color:#ae81ff>0.1</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftHeight</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* stator support pillars */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>pillarRadius</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.01</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>pillarHeight</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.75</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>pillarRadialSegments</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>12</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>pillarHeightSegments</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>4</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>geometry8</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>CylinderGeometry</span>(
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>pillarRadius</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>pillarRadius</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>pillarHeight</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>pillarRadialSegments</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>pillarHeightSegments</span>,
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>wireframe8</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>WireframeGeometry</span>(<span style=color:#a6e22e>geometry8</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>lineMaterial8</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineBasicMaterial</span>({
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>color</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0x884488</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>transparent</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>true</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>opacity</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0.2</span>,
+</span></span><span style=display:flex><span>});
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>pillar1</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe8</span>, <span style=color:#a6e22e>lineMaterial8</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>pillar2</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe8</span>, <span style=color:#a6e22e>lineMaterial8</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>pillar3</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe8</span>, <span style=color:#a6e22e>lineMaterial8</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>pillar4</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe8</span>, <span style=color:#a6e22e>lineMaterial8</span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>pillar1</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>x</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.45</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>statorBaseSize</span>;
+</span></span><span style=display:flex><span><span style=color:#a6e22e>pillar1</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>y</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span><span style=color:#ae81ff>0.35</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>statorBaseSize</span>;
+</span></span><span style=display:flex><span><span style=color:#a6e22e>pillar1</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>z</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.45</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>statorBaseSize</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>pillar2</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>x</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.45</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>statorBaseSize</span>;
+</span></span><span style=display:flex><span><span style=color:#a6e22e>pillar2</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>y</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span><span style=color:#ae81ff>0.35</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>statorBaseSize</span>;
+</span></span><span style=display:flex><span><span style=color:#a6e22e>pillar2</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>z</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span><span style=color:#ae81ff>0.45</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>statorBaseSize</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>pillar3</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>x</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span><span style=color:#ae81ff>0.45</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>statorBaseSize</span>;
+</span></span><span style=display:flex><span><span style=color:#a6e22e>pillar3</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>y</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span><span style=color:#ae81ff>0.35</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>statorBaseSize</span>;
+</span></span><span style=display:flex><span><span style=color:#a6e22e>pillar3</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>z</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span><span style=color:#ae81ff>0.45</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>statorBaseSize</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>pillar4</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>x</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span><span style=color:#ae81ff>0.45</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>statorBaseSize</span>;
+</span></span><span style=display:flex><span><span style=color:#a6e22e>pillar4</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>y</span> <span style=color:#f92672>=</span> <span style=color:#f92672>-</span><span style=color:#ae81ff>0.35</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>statorBaseSize</span>;
+</span></span><span style=display:flex><span><span style=color:#a6e22e>pillar4</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>z</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.45</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>statorBaseSize</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* stator shaft holder */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>statorHolderRadius</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.03</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>statorHolderHeight</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.05</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>statorHolderRadialSegments</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>12</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>statorHolderHeightSegments</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>4</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>geometry9</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>CylinderGeometry</span>(
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>statorHolderRadius</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>statorHolderRadius</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>statorHolderHeight</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>statorHolderRadialSegments</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>statorHolderHeightSegments</span>,
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>wireframe9</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>WireframeGeometry</span>(<span style=color:#a6e22e>geometry9</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>lineMaterial9</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineBasicMaterial</span>({
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>color</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0x888844</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>transparent</span><span style=color:#f92672>:</span> <span style=color:#66d9ef>true</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>opacity</span><span style=color:#f92672>:</span> <span style=color:#ae81ff>0.5</span>,
+</span></span><span style=display:flex><span>});
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>statorTopShaftHolder</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe9</span>, <span style=color:#a6e22e>lineMaterial9</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>statorTopShaftHolder</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>y</span> <span style=color:#f92672>=</span>  <span style=color:#ae81ff>0.18</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftHeight</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>statorMiddleShaftHolder</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>LineSegments</span>(<span style=color:#a6e22e>wireframe9</span>, <span style=color:#a6e22e>lineMaterial9</span>);
+</span></span><span style=display:flex><span><span style=color:#a6e22e>statorMiddleShaftHolder</span>.<span style=color:#a6e22e>position</span>.<span style=color:#a6e22e>y</span> <span style=color:#f92672>=</span>  <span style=color:#f92672>-</span><span style=color:#ae81ff>0.10</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>shaftHeight</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* stator */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>stator</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>Group</span>();
+</span></span><span style=display:flex><span><span style=color:#a6e22e>stator</span>.<span style=color:#a6e22e>add</span>(
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>coilStatorAssembly</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>statorBasePlate</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>statorMiddlePlate</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>statorTopPlate</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>pillar1</span>, <span style=color:#a6e22e>pillar2</span>, <span style=color:#a6e22e>pillar3</span>, <span style=color:#a6e22e>pillar4</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>statorTopShaftHolder</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>statorMiddleShaftHolder</span>,
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* scene */</span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>scene</span>.<span style=color:#a6e22e>add</span>(
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>rotor</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>stator</span>,
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* camera */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>camera</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>THREE</span>.<span style=color:#a6e22e>PerspectiveCamera</span>(
+</span></span><span style=display:flex><span>  <span style=color:#ae81ff>75</span>,
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>cnt</span>.<span style=color:#a6e22e>dim</span>.<span style=color:#a6e22e>width</span> <span style=color:#f92672>/</span> <span style=color:#a6e22e>cnt</span>.<span style=color:#a6e22e>dim</span>.<span style=color:#a6e22e>height</span>,
+</span></span><span style=display:flex><span>);
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* parameters */</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>let</span> <span style=color:#a6e22e>isDragging</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>false</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>let</span> <span style=color:#a6e22e>previousMouseX</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>let</span> <span style=color:#a6e22e>previousMouseY</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>let</span> <span style=color:#a6e22e>rotationX</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.10</span> <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>PI</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>let</span> <span style=color:#a6e22e>rotationY</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.10</span> <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>PI</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>rotationSpeed</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.005</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>cameraDistance</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>1</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>let</span> <span style=color:#a6e22e>thetaY</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0</span>;
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>dThetaY</span> <span style=color:#f92672>=</span> <span style=color:#ae81ff>0.01</span> <span style=color:#f92672>*</span> Math.<span style=color:#a6e22e>PI</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* events */</span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>renderer</span>.<span style=color:#a6e22e>domElement</span>.<span style=color:#a6e22e>addEventListener</span>(<span style=color:#e6db74>&#39;mousedown&#39;</span>, (<span style=color:#a6e22e>event</span>) =&gt; {
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>isDragging</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>true</span>;
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>previousMouseX</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>event</span>.<span style=color:#a6e22e>clientX</span>;
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>previousMouseY</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>event</span>.<span style=color:#a6e22e>clientY</span>;
+</span></span><span style=display:flex><span>  
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>renderer</span>.<span style=color:#a6e22e>domElement</span>.<span style=color:#a6e22e>style</span>.<span style=color:#a6e22e>cursor</span> <span style=color:#f92672>=</span> <span style=color:#e6db74>&#39;grabbing&#39;</span>;
+</span></span><span style=display:flex><span>});
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>window.<span style=color:#a6e22e>addEventListener</span>(<span style=color:#e6db74>&#39;mouseup&#39;</span>, () =&gt; {
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>isDragging</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>false</span>;
+</span></span><span style=display:flex><span>  
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>renderer</span>.<span style=color:#a6e22e>domElement</span>.<span style=color:#a6e22e>style</span>.<span style=color:#a6e22e>cursor</span> <span style=color:#f92672>=</span> <span style=color:#e6db74>&#39;grab&#39;</span>;
+</span></span><span style=display:flex><span>});
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>renderer</span>.<span style=color:#a6e22e>domElement</span>.<span style=color:#a6e22e>addEventListener</span>(<span style=color:#e6db74>&#39;mousemove&#39;</span>, (<span style=color:#a6e22e>event</span>) =&gt; {
+</span></span><span style=display:flex><span>  <span style=color:#66d9ef>if</span> (<span style=color:#f92672>!</span><span style=color:#a6e22e>isDragging</span>) <span style=color:#66d9ef>return</span>;
+</span></span><span style=display:flex><span>  <span style=color:#66d9ef>const</span> <span style=color:#a6e22e>deltaX</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>event</span>.<span style=color:#a6e22e>clientX</span> <span style=color:#f92672>-</span> <span style=color:#a6e22e>previousMouseX</span>;
+</span></span><span style=display:flex><span>  <span style=color:#66d9ef>const</span> <span style=color:#a6e22e>deltaY</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>event</span>.<span style=color:#a6e22e>clientY</span> <span style=color:#f92672>-</span> <span style=color:#a6e22e>previousMouseY</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>rotationY</span> <span style=color:#f92672>+=</span> <span style=color:#a6e22e>deltaX</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>rotationSpeed</span>;
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>rotationX</span> <span style=color:#f92672>+=</span> <span style=color:#a6e22e>deltaY</span> <span style=color:#f92672>*</span> <span style=color:#a6e22e>rotationSpeed</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>rotationX</span> <span style=color:#f92672>=</span> Math.<span style=color:#a6e22e>max</span>(
+</span></span><span style=display:flex><span>    <span style=color:#f92672>-</span>Math.<span style=color:#a6e22e>PI</span> <span style=color:#f92672>/</span> <span style=color:#ae81ff>2</span> <span style=color:#f92672>+</span> <span style=color:#ae81ff>0.01</span>,
+</span></span><span style=display:flex><span>    Math.<span style=color:#a6e22e>min</span>(Math.<span style=color:#a6e22e>PI</span> <span style=color:#f92672>/</span> <span style=color:#ae81ff>2</span> <span style=color:#f92672>-</span> <span style=color:#ae81ff>0.01</span>, <span style=color:#a6e22e>rotationX</span>)
+</span></span><span style=display:flex><span>  );
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>previousMouseX</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>event</span>.<span style=color:#a6e22e>clientX</span>;
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>previousMouseY</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>event</span>.<span style=color:#a6e22e>clientY</span>;
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>  <span style=color:#a6e22e>updateCamera</span>();
+</span></span><span style=display:flex><span>});
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e>/* animation */</span>
+</span></span><span style=display:flex><span><span style=color:#a6e22e>updateCamera</span>();
+</span></span><span style=display:flex><span><span style=color:#a6e22e>animate</span>();
+</span></span></code></pre></div><p>It uses ES Modules (ESM) of Three.js instead of only simply classic scripts <sup id=fnref1:5><a href=#fn:5 class=footnote-ref role=doc-noteref>5</a></sup>.</p>
+<h2 id=refs>refs</h2>
+<div class=footnotes role=doc-endnotes>
+<hr>
+<ol>
+<li id=fn:1>
+<p>GPT-6, &ldquo;Naming Rotor and Stator&rdquo;, ChatGPT, 16 Dec 2026, url
+<a href=https://chatgpt.com/share/6b228f2e-57cc-83ec-a7bf-f0d3d3eabe10 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b228f2e-57cc-83ec-a7bf-f0d3d3eabe10 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261216].&#160;<a href=#fnref:1 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:2>
+<p>GPT-6, &ldquo;Rotor Component Assembly and Stator&rdquo;, ChatGPT, 16 Dec 2026, url
+<a href=https://chatgpt.com/share/6b228fba-5bbc-83ec-8122-8bbfac1d7712 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b228fba-5bbc-83ec-8122-8bbfac1d7712 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261216].&#160;<a href=#fnref:2 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:3>
+<p>GPT-6, &ldquo;Three.js Hemisphere Wireframe Example&rdquo;, ChatGPT, 16 Dec 2026, url
+<a href=https://chatgpt.com/share/6b22a080-4e78-83ec-b01c-4c98978986a6 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b22a080-4e78-83ec-b01c-4c98978986a6 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261216].&#160;<a href=#fnref:3 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:4>
+<p>GPT-6, &ldquo;Naming the Top Plate&rdquo;, ChatGPT, 16 Dec 2026, url
+<a href=https://chatgpt.com/c/6b22a0a1-95e8-83ec-a5a5-a7e791a9401f target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/c/6b22a0a1-95e8-83ec-a5a5-a7e791a9401f <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261216].&#160;<a href=#fnref:4 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:5>
+<p>GPT-6, &ldquo;JavaScript Library Types&rdquo;, ChatGPT, 16 Dec 2026, url
+<a href=https://chatgpt.com/share/6b22a9ea-4300-83ec-b6f1-2bc92cb18aae target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b22a9ea-4300-83ec-b6f1-2bc92cb18aae <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261216].&#160;<a href=#fnref:5 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a>&#160;<a href=#fnref1:5 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</main>
+<footer>
+<link rel=stylesheet href='/css/footer.css?v=1797434530'>
+<p>
+Copyright Sparisoma Viridi 2026<a href=/butiran/h2/ style=cursor:text>.</a>
+All rights reserved.
+Unless stated otherwise in a note.
+</p>
+</footer>
+</body>
+</html>
