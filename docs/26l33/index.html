@@ -16,7 +16,7 @@
 </head>
 <body>
 <header>
-<link rel=stylesheet href='/css/header.css?v=1797395089'>
+<link rel=stylesheet href='/css/header.css?v=1797407007'>
 <h1>endap</h1>
 <nav>
 <ul>
@@ -28,7 +28,7 @@
 </header>
 <main>
 <head>
-<link rel=stylesheet href='/css/notes.css?v=1797395089'>
+<link rel=stylesheet href='/css/notes.css?v=1797407007'>
 </head>
 <div class=note-container>
 <h1 class=note-title>
@@ -123,10 +123,72 @@ mag4.position.set(0, 0, 3*R1);
 mag4.rotation.set(0.5*Math.PI, 0, 0);
 
 
+class HelixCurve extends THREE.Curve {
+
+    constructor(radius, height, turns) {
+        super();
+
+        this.radius = radius;
+        this.height = height;
+        this.turns = turns;
+    }
+
+    getPoint(t) {
+        const angle = t * this.turns * Math.PI * 2;
+
+        return new THREE.Vector3(
+            this.radius * Math.cos(angle),
+            this.height * t,
+            this.radius * Math.sin(angle)
+        );
+    }
+}
+
+const curve = new HelixCurve(Rmag, 1.5*Hmag, 12);
+
+const geometry4 = new THREE.TubeGeometry(
+    curve,
+    500,
+    0.005,
+    12,
+    false
+);
+
+const wireframe4 = new THREE.WireframeGeometry(geometry4);
+const lineMaterial4 = new THREE.LineBasicMaterial({
+  color: 0xffff44,
+  transparent: true,
+  opacity: 0.3,
+});
+
+const coil1 = new THREE.LineSegments(wireframe4, lineMaterial4);
+const coil2 = new THREE.LineSegments(wireframe4, lineMaterial4);
+const coil3 = new THREE.LineSegments(wireframe4, lineMaterial4);
+const coil4 = new THREE.LineSegments(wireframe4, lineMaterial4);
+
+coil1.position.set(10*R1, 0, 0);
+coil1.rotation.set(0, 0, 0.5*Math.PI);
+
+coil2.position.set(0, 0, -10*R1);
+coil2.rotation.set(0.5*Math.PI, 0, 0);
+
+coil3.position.set(-10*R1, 0, 0);
+coil3.rotation.set(0, 0, -0.5*Math.PI);
+
+coil4.position.set(0, 0, 10*R1);
+coil4.rotation.set(-0.5*Math.PI, 0, 0);
+
+
+const shaft = new THREE.Group();
+shaft.add(cylinder1, box1, mag1, mag2, mag3, mag4);
+
+const coils = new THREE.Group();
+coils.add(coil1, coil2, coil3, coil4);
+
+
 scene.add(
-  cylinder1,
-  box1,
-  mag1, mag2, mag3, mag4,
+  shaft,
+  coils,
 );
 
 const temp = {
@@ -180,7 +242,6 @@ window.addEventListener('mouseup', () => {
 
 renderer.domElement.addEventListener('mousemove', (event) => {
   if (!isDragging) return;
-
   const deltaX = event.clientX - previousMouseX;
   const deltaY = event.clientY - previousMouseY;
 
@@ -200,21 +261,40 @@ renderer.domElement.addEventListener('mousemove', (event) => {
 
 updateCamera();
 
+let thetaY = 0;
+const dThetaY = 0.01 * Math.PI;
+
 function animate() {
   requestAnimationFrame(animate);
+  
+  rotateShaft();
+  
   renderer.render(scene, camera);
 }
 
 animate();
 
 
+function rotateShaft() {
+  thetaY += dThetaY;
+  shaft.rotation.set(0, thetaY, 0);
+}
+
+mag1.position.set(3*R1, 0, 0);
+
+
+
+
 </script>
-<p>Fig 1. A single-axis system.</p>
+<p>Fig 1. A single-axis system with shaft (green), center box (blue), four cylindrical magnets (red).</p>
 <p>The system is simply a single-axis where all are attached to it and it rotates (later, not shown now) with rotation axis is in the shaft along its length.</p>
 <h2 id=notes>notes</h2>
 <ul>
 <li>Mouse control on the scene is obtained by feeding the initial code to a generative AI <sup id=fnref:1><a href=#fn:1 class=footnote-ref role=doc-noteref>1</a></sup>.</li>
-<li>Four cylinders are used representing pemanent magnet, where they should be translated and rotated accordingly [^gpt6_2026b].</li>
+<li>Four cylinders are used representing pemanent magnet, where they should be translated and rotated accordingly <sup id=fnref:2><a href=#fn:2 class=footnote-ref role=doc-noteref>2</a></sup>.</li>
+<li>Coil can be created using in-house class as suggested <sup id=fnref:3><a href=#fn:3 class=footnote-ref role=doc-noteref>3</a></sup>.</li>
+<li>Shaft and magnets are rotating automatically <sup id=fnref:4><a href=#fn:4 class=footnote-ref role=doc-noteref>4</a></sup>.</li>
+<li>Rotation not using object center axis can also be performed with grouping <sup id=fnref:5><a href=#fn:5 class=footnote-ref role=doc-noteref>5</a></sup>.</li>
 </ul>
 <h2 id=refs>refs</h2>
 <div class=footnotes role=doc-endnotes>
@@ -229,13 +309,49 @@ https://chatgpt.com/share/6b220b63-f380-83ec-9083-3413765c05ef <i class="fa fa-e
 </a>
 [20261216].&#160;<a href=#fnref:1 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
 </li>
+<li id=fn:2>
+<p>GPT-6, &ldquo;Move and Rotate Cylinder&rdquo;, ChatGPT, 16 Dec 2026, url
+<a href=https://chatgpt.com/share/6b221143-dae0-83ec-bc6c-b1c514733d33 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b221143-dae0-83ec-bc6c-b1c514733d33 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261216].&#160;<a href=#fnref:2 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:3>
+<p>GPT-6, &ldquo;Three.js coil example&rdquo;, ChatGPT, 16 Dec 2026, url
+<a href=https://chatgpt.com/share/6b223d3a-f93c-83ec-b7aa-b358e064e417 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b223d3a-f93c-83ec-b7aa-b358e064e417 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261216].&#160;<a href=#fnref:3 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:4>
+<p>GPT-6, &ldquo;Rotate Shaft Animation&rdquo;, ChatGPT, 16 Dec 2026, url
+<a href=https://chatgpt.com/share/6b223dde-c754-83ec-bd59-617bf48475a7 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b223dde-c754-83ec-bd59-617bf48475a7 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[202612216].&#160;<a href=#fnref:4 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:5>
+<p>GPT-6, &ldquo;Rotate Around Exteral Axis&rdquo;, ChatGPT, 16 Dec 2026, url
+<a href=https://chatgpt.com/share/6b223fb1-04c8-83ec-889c-a2f6d1690e4e target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b223fb1-04c8-83ec-889c-a2f6d1690e4e <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261216].&#160;<a href=#fnref:5 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
 </ol>
 </div>
 </div>
 </div>
 </main>
 <footer>
-<link rel=stylesheet href='/css/footer.css?v=1797395089'>
+<link rel=stylesheet href='/css/footer.css?v=1797407007'>
 <p>
 Copyright Sparisoma Viridi 2026<a href=/butiran/h2/ style=cursor:text>.</a>
 All rights reserved.
