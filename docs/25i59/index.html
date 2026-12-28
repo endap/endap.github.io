@@ -16,7 +16,7 @@
 </head>
 <body>
 <header>
-<link rel=stylesheet href='/css/header.css?v=1797583969'>
+<link rel=stylesheet href='/css/header.css?v=1798500291'>
 <h1>endap</h1>
 <nav>
 <ul>
@@ -28,7 +28,7 @@
 </header>
 <main>
 <head>
-<link rel=stylesheet href='/css/notes.css?v=1797583969'>
+<link rel=stylesheet href='/css/notes.css?v=1798500291'>
 </head>
 <div class=note-container>
 <h1 class=note-title>
@@ -47,22 +47,6 @@ osf-slide 2024
 </div>
 </div>
 <div class=note-content>
-<ul>
-<li><code>10-oct-2024</code>
-<a href=https://osf.io/m7356 target=_blank rel="nofollow noopener noreferrer">
-<span>
-<code>m7356</code> <i class="fa fa-external-link" style=font-size:14px></i>
-</span>
-</a>
-Brief intro to random number: Some simple examples in Python.</li>
-<li><code>23-mar-2024</code>
-<a href=https://osf.io/an2bs target=_blank rel="nofollow noopener noreferrer">
-<span>
-<code>an2bs</code> <i class="fa fa-external-link" style=font-size:14px></i>
-</span>
-</a>
-Data and data-something: Some terms related to data.</li>
-</ul>
 <h2 id=notes>notes</h2>
 <ul>
 <li>It is hosted on
@@ -79,18 +63,56 @@ nc2u4 <i class="fa fa-external-link" style=font-size:14px></i>
 </a>
 .</li>
 <li>Slides in future year is on
-<a href=/butiran/25i15/>
+<a href=/25i15/>
 <span>
 25i15
 </span>
 </a>
 .</li>
+<li>Previous content (27-Dec-2026 1746) is as follows.
+<ul>
+<li><code>10-oct-2024</code>
+<a href=https://osf.io/m7356 target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>m7356</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+Brief intro to random number: Some simple examples in Python.</li>
+<li><code>23-mar-2024</code>
+<a href=https://osf.io/an2bs target=_blank rel="nofollow noopener noreferrer">
+<span>
+<code>an2bs</code> <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+Data and data-something: Some terms related to data.</li>
 </ul>
+</li>
+<li>New layout begins today 27-Dec-2026 at 1750 for only item 87.</li>
+<li>Following script is used as
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-bash data-lang=bash><span style=display:flex><span> % <span style=color:#f92672>{</span> printf <span style=color:#e6db74>&#34;DATE\tLINK\tFILENAME\n&#34;</span>; <span style=color:#66d9ef>for</span> f in *.md; <span style=color:#66d9ef>do</span> awk -v f<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;</span>$f<span style=color:#e6db74>&#34;</span> <span style=color:#e6db74>&#39;/^\+\+\+$/{if(++n==2)exit;next} n==1&amp;&amp;/^date[[:space:]]*=/{sub(/^[^=]*=[[:space:]]*/,&#34;&#34;);d=$0} n==1&amp;&amp;/^link[[:space:]]*=/{sub(/^[^=]*=[[:space:]]*/,&#34;&#34;);l=$0} END{if(d!=&#34;&#34;)print d &#34;\t&#34; l &#34;\t&#34; f}&#39;</span> <span style=color:#e6db74>&#34;</span>$f<span style=color:#e6db74>&#34;</span>; <span style=color:#66d9ef>done</span> | sort -r; <span style=color:#f92672>}</span>
+</span></span></code></pre></div>as suggested <sup id=fnref:1><a href=#fn:1 class=footnote-ref role=doc-noteref>1</a></sup>.</li>
+<li>The 87 item is removed at 1811 and list script output, but pause. It will be processed later.</li>
+</ul>
+<h2 id=refs>refs</h2>
+<div class=footnotes role=doc-endnotes>
+<hr>
+<ol>
+<li id=fn:1>
+<p>GPT-6, &ldquo;Sorting Markdown Files by TOML Front Matter in macOS Terminal&rdquo;, ChatGPT, 27 Dec 2026, url
+<a href=https://chatgpt.com/share/6b30f1cd-3d10-83ec-a2a9-c827354830c7 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b30f1cd-3d10-83ec-a2a9-c827354830c7 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261227].&#160;<a href=#fnref:1 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
 </div>
 </div>
 </main>
 <footer>
-<link rel=stylesheet href='/css/footer.css?v=1797583969'>
+<link rel=stylesheet href='/css/footer.css?v=1798500291'>
 <p>
 Copyright Sparisoma Viridi 2026<a href=/butiran/h2/ style=cursor:text>.</a>
 All rights reserved.

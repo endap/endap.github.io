@@ -1,0 +1,371 @@
+<!doctype html><html lang=en-us dir=ltr>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width">
+<meta name=color-scheme content="light dark">
+<link rel=icon href=/favicon-32.png sizes=32x32 type=image/png>
+<link rel=icon href=/favicon-16.png sizes=16x16 type=image/png>
+<link rel=apple-touch-icon href=/icons/icon-192.png>
+<link rel=manifest href=/manifest.json>
+<meta name=theme-color content="#1a1a1a">
+<title>post-migration 0o to 24/m | endap</title>
+<link rel=stylesheet href=/css/main.min.3edce66c97b8f383e9941a14e20ba8782512be3ccf00e02c7baae10aefc1d275.css integrity="sha256-PtzmbJe484PplBoU4guoeCUSvjzPAOAse6rhCu/B0nU=" crossorigin=anonymous>
+<link rel=stylesheet href=/css/ca.min.c39f7021597be65b2ee903490e88bb947ae403938a97e0e5ecab7677a74028bd.css integrity="sha256-w59wIVl75lsu6QNJDoi7lHrkA5OKl+Dl7Kt2d6dAKL0=" crossorigin=anonymous>
+<script src=/js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js integrity="sha256-I80MfYNyY7nq65buLZzPopadqj+gD6HB/ocBqbhyUaE=" crossorigin=anonymous></script>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css>
+</head>
+<body>
+<header>
+<link rel=stylesheet href='/css/header.css?v=1798500291'>
+<h1>endap</h1>
+<nav>
+<ul>
+<li>
+<a href=/>Home</a>
+</li>
+</ul>
+</nav>
+</header>
+<main>
+<head>
+<link rel=stylesheet href='/css/notes.css?v=1798500291'>
+</head>
+<div class=note-container>
+<h1 class=note-title>
+post-migration 0o to 24/m
+</h1>
+<div class=info-after-title>
+<ul class=authors-container>
+<li class=author>
+<a href=https://endap.github.io/authors/viridi/>Sparisoma Viridi</a>
+</li>
+</ul>
+<div class=date-reading-time-edit>
+<time datetime="2026-12-26T17:10:50 07:00">26 Dec 2026</time>
+&#183;
+5 mins read
+</div>
+</div>
+<div class=note-content>
+<p>Previous note is in today dano
+<a href=/26l53/>
+<span>
+26l53
+</span>
+</a>
+, where previous folder is 0o and the new one is 24/m since all are about osf-slide-2024
+<a href=/25i59/>
+<span>
+25i59
+</span>
+</a>
+that only 2 of 88 listed. It was the transition to current version of endap.</p>
+<h2 id=script>script</h2>
+<p>To create a empty file in Linux touch command <sup id=fnref:1><a href=#fn:1 class=footnote-ref role=doc-noteref>1</a></sup> is used follow with cot command to call CotEditor <sup id=fnref:2><a href=#fn:2 class=footnote-ref role=doc-noteref>2</a></sup> for editing it. Suggested content of the script is as follows <sup id=fnref:3><a href=#fn:3 class=footnote-ref role=doc-noteref>3</a></sup>.</p>
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span><span style=color:#75715e>#!/bin/bash
+</span></span></span><span style=display:flex><span><span style=color:#75715e></span>
+</span></span><span style=display:flex><span>i<span style=color:#f92672>=</span><span style=color:#ae81ff>0</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>while</span> IFS<span style=color:#f92672>=</span> read -r file; <span style=color:#66d9ef>do</span>
+</span></span><span style=display:flex><span>  printf -v num <span style=color:#e6db74>&#34;%02d&#34;</span> <span style=color:#e6db74>&#34;</span>$i<span style=color:#e6db74>&#34;</span>
+</span></span><span style=display:flex><span>  echo <span style=color:#e6db74>&#34;</span><span style=color:#e6db74>${</span>num<span style=color:#e6db74>}</span><span style=color:#e6db74>-</span><span style=color:#e6db74>${</span>file<span style=color:#e6db74>}</span><span style=color:#e6db74>&#34;</span>
+</span></span><span style=display:flex><span>  mv <span style=color:#e6db74>&#34;</span>$file<span style=color:#e6db74>&#34;</span> <span style=color:#e6db74>&#34;</span><span style=color:#e6db74>${</span>num<span style=color:#e6db74>}</span><span style=color:#e6db74>-</span><span style=color:#e6db74>${</span>file<span style=color:#e6db74>}</span><span style=color:#e6db74>&#34;</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>((</span>i++<span style=color:#f92672>))</span>
+</span></span><span style=display:flex><span><span style=color:#66d9ef>done</span> &lt; &lt;<span style=color:#f92672>(</span>grep -H <span style=color:#e6db74>&#39;^date[[:space:]]*=&#39;</span> *.md | sort -k2 | cut -d: -f1<span style=color:#f92672>)</span>
+</span></span></code></pre></div><p>Notice the use of the shebang line in the beginning of the script <sup id=fnref:4><a href=#fn:4 class=footnote-ref role=doc-noteref>4</a></sup>. After saving the file,
+change the permissions of file using x option, which specifically sets the execute permission on a file, allowing it to be run as a program <sup id=fnref:5><a href=#fn:5 class=footnote-ref role=doc-noteref>5</a></sup>.</p>
+<p>Filename of bash script used here is <code>sort-ren-prefix.sh</code>, but you can name it as you wish,</p>
+<h2 id=checking>checking</h2>
+<p>List the file as follow</p>
+<pre tabindex=0><code>$ grep -H &#39;^date[[:space:]]*=&#39; *.md | sort -k2 | cut -d: -f2
+date = &#39;2024-02-18T06
+date = &#39;2024-02-18T18
+date = &#39;2024-02-18T20
+date = &#39;2024-02-19T03
+date = &#39;2024-02-20T06
+date = &#39;2024-02-22T20
+date = &#39;2024-02-22T20
+date = &#39;2024-02-25T12
+date = &#39;2024-02-25T15
+date = &#39;2024-02-26T19
+date = &#39;2024-02-27T06
+date = &#39;2024-02-28T19
+date = &#39;2024-02-29T20
+date = &#39;2024-03-01T19
+date = &#39;2024-03-03T04
+date = &#39;2024-03-09T17
+date = &#39;2024-03-09T19
+date = &#39;2024-03-10T17
+date = &#39;2024-03-12T03
+date = &#39;2024-03-14T06
+date = &#39;2024-03-17T03
+date = &#39;2024-03-18T11
+date = &#39;2024-03-18T13
+date = &#39;2024-03-18T17
+date = &#39;2024-03-19T10
+date = &#39;2024-03-20T19
+date = &#39;2024-03-23T19
+date = &#39;2024-03-25T06
+date = &#39;2024-03-26T10
+date = &#39;2024-03-26T19
+date = &#39;2024-03-28T03
+date = &#39;2024-04-03T16
+date = &#39;2024-04-04T19
+date = &#39;2024-04-19T17
+date = &#39;2024-04-20T19
+date = &#39;2024-04-21T12
+date = &#39;2024-04-21T21
+date = &#39;2024-05-04T06
+date = &#39;2024-05-04T06
+date = &#39;2024-05-07T05
+date = &#39;2024-05-17T11
+date = &#39;2024-05-23T07
+date = &#39;2024-05-31T05
+date = &#39;2024-06-11T12
+date = &#39;2024-06-15T19
+date = &#39;2024-06-19T04
+date = &#39;2024-06-23T21
+date = &#39;2024-07-17T17
+date = &#39;2024-08-12T15
+date = &#39;2024-08-14T06
+date = &#39;2024-08-21T11
+date = &#39;2024-09-01T12
+date = &#39;2024-09-01T19
+date = &#39;2024-09-18T09
+date = &#39;2024-09-18T21
+date = &#39;2024-09-20T04
+date = &#39;2024-09-22T20
+date = &#39;2024-09-25T18
+date = &#39;2024-09-28T07
+date = &#39;2024-10-01T10
+date = &#39;2024-10-09T17
+date = &#39;2024-10-18T11
+date = &#39;2024-10-22T18
+date = &#39;2024-10-25T10
+date = &#39;2024-10-26T17
+date = &#39;2024-10-27T08
+date = &#39;2024-10-30T07
+date = &#39;2024-10-30T11
+date = &#39;2024-10-30T12
+date = &#39;2024-10-30T19
+date = &#39;2024-10-30T20
+date = &#39;2024-10-31T11
+date = &#39;2024-11-07T10
+date = &#39;2024-11-08T05
+date = &#39;2024-11-11T05
+date = &#39;2024-11-12T11
+date = &#39;2024-11-13T06
+date = &#39;2024-11-14T04
+date = &#39;2024-11-15T05
+date = &#39;2024-11-15T11
+date = &#39;2024-11-18T04
+date = &#39;2024-11-20T05
+date = &#39;2024-11-21T10
+date = &#39;2024-11-21T19
+date = &#39;2024-11-26T14
+date = &#39;2024-11-28T06
+date = &#39;2024-12-08T06
+date = &#39;2024-12-29T20
+</code></pre><p>to get dates from the frontmatter of each file for manual checking. Then do it again</p>
+<pre tabindex=0><code>$ grep -H &#39;^date[[:space:]]*=&#39; *.md | sort -k2 | cut -d: -f1
+00-python-list.md
+01-notebook-on-gist.md
+02-plot-n-dim-data.md
+03-plot-with-matplot-lib.md
+04-noise-vibration-pre-study.md
+05-cmd-venv-jupyter-notebook.md
+06-intro-pandas-dataframe.md
+07-econ-study.md
+08-intro-descriptive-statistics.md
+09-pre-nuc-data-ml.md
+10-noise-vibration-pre-study-2.md
+11-intro-fft-in-python.md
+12-discussion-rgbi-2024-proposal.md
+13-some-features-on-hugo.md
+14-physics-mangkunegaran.md
+15-2023-2-info.md
+16-fourier-series-short-intro.md
+17-fourier-decomposition-example.md
+18-rev-ml-species-id.md
+19-is-it-about-wave.md
+20-intro-num-integ.md
+21-id-province-data.md
+22-learn-to-manage-hpc.md
+23-rs-num-integ-examples.md
+24-numpy-array-init-obs.md
+25-repo-progress-report.md
+26-data-and-data-something.md
+27-research-topics-for-students.md
+28-create-your-dft-code.md
+29-journal-intro-with-ai-help.md
+30-intro-monte-carlo-integration.md
+31-source-of-data.md
+32-ml-for-plant-x.md
+33-neural-network-intro.md
+34-ann-with-spreadsheet.md
+35-praticing-python-form-ml.md
+36-ml-synthetic-data-with-python.md
+37-data-science-and-python-env.md
+38-meta-data-in-brief.md
+39-tensorflow-playground.md
+40-ml-final-assignment.md
+41-prodi-sains-data.md
+42-folder-based-datalake-for-student.md
+43-rbl-about-ml.md
+44-ml-data-hidden-pattern-seek-info.md
+45-prompt-engineering-nanoteens-2024.md
+46-rki-si-np-progress-jun-2024.md
+47-solid-waste-incinerator-discussion.md
+48-memanfaatkan-kekuatan-data-lake.md
+49-pengenalan-pemanfaatan-data-lake.md
+50-acrylic-plate-perforation-effect-elasticity.md
+51-standard-image-size-for-slide.md
+52-acrylic-pan-granulator.md
+53-scientific-visualization-brief-history.md
+54-software-and-platform-installation.md
+55-nightingale-rose-diagram-coxcomb-chart.md
+56-unlimited-visualization-ideas.md
+57-python-basics-jupyter-notebook.md
+58-intro-matplotlib-line-plot.md
+59-intro-matplotlib-scatter-plot.md
+60-brief-intro-random-number.md
+61-research-reimbursement-system.md
+62-sand-color-water-content.md
+63-python-rand-dist-vis.md
+64-tech-writing-int-j-241.md
+65-model-data-gen-241.md
+66-viz-in-sci-241.md
+67-ansys-installation.md
+68-start-learning-ansys-fluent.md
+69-launch-ansys-offline.md
+70-integrated-soil-sensor-intro.md
+71-learning-ansys-structures.md
+72-random-walk-intro.md
+73-rbl-refine-sk5010-2024-1.md
+74-ml-short-intro.md
+75-perceptron-intro.md
+76-rbl-progress-sk5010-2024-1.md
+77-model-short-intro.md
+78-random-walk-displacement.md
+79-rbl-report-w1-sk5010.md
+80-perceptron-learning-intro.md
+81-multi-dim-viz.md
+82-fi2151-surv-discuss.md
+83-hands-on-practice-in-python.md
+84-pasir-intro-feat2-class2.md
+85-keras-hands-on-intro.md
+86-python-package-lumpur.md
+87-medium-stats-2024.md
+</code></pre><p>to get the filenames that should be already accordingly.</p>
+<h2 id=frontmatter>frontmatter</h2>
+<p>Previous frontmatter</p>
+<pre tabindex=0><code>+++
+title = &#39;Python list&#39;
+subtitle = &#39;Introduction with examples&#39;
+link = &#39;https://osf.io/rxu7v&#39;
+version = &#39;20240218_v7&#39;
+date = &#39;2024-02-18T06:30:00+07:00&#39;
+draft = false
+type = &#39;xtalk&#39;
+tags = [&#39;osf&#39;]
+authors = [&#39;viridi&#39;]
+url = &#39;osf/rxu7v&#39;
++++
+</code></pre><p>is modified as follows</p>
+<pre tabindex=0><code>+++
+title = &#39;Python list&#39;
+subtitle = &#39;Introduction with examples&#39;
+link = &#39;https://osf.io/rxu7v&#39;
+version = &#39;20240218_v7&#39;
+date = &#39;2024-02-18T06:30:00+07:00&#39;
+draft = false
+typex = &#39;xtalk&#39;
+type = &#39;notes&#39;
+tags = [&#39;osf&#39;]
+authors = [&#39;viridi&#39;]
+urlx = &#39;osf/rxu7v&#39;
+url = &#39;24m00&#39;
++++
+</code></pre><p>to match current convention. The modification is still performed manually since developing the script might not be worth it.</p>
+<h2 id=notes>notes</h2>
+<ul>
+<li>The old frontmatter fields are not removed but renamed by adding additional x character at the end, e.g. type to typex and url to urlx. This policy is for documentation purpose only.</li>
+<li>At 1926 on 26-Dec-2026 only first post
+<a href=/24m00/>
+<span>
+24m00
+</span>
+</a>
+is processed. The rest 87 files will be later done.</li>
+<li>Instead of using previous post layout xtalk, current post layout notes will be used. And to view the slide information in frontmatter a new shortcode will be developed and implemented. But perhaps it will be done in next year, 2027.</li>
+<li>At 0807 on 27-Dec-2026 begin to rename content of 01 to 87 and it fin at 0921, but without updating osf-slide-2024
+<a href=/25i59/>
+<span>
+25i59
+</span>
+</a>
+post.</li>
+</ul>
+<h2 id=refs>refs</h2>
+<div class=footnotes role=doc-endnotes>
+<hr>
+<ol>
+<li id=fn:1>
+<p>Bhumika Rani, &ldquo;Creating an Empty File in Linux | Touch Command&rdquo;, GeeksforGeeks, 8 Dec 2025, url
+<a href=https://www.geeksforgeeks.org/linux-unix/touch-command-in-linux-with-examples/ target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://www.geeksforgeeks.org/linux-unix/touch-command-in-linux-with-examples/ <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261226].&#160;<a href=#fnref:1 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:2>
+<p>Brajeshwar Oinam, &ldquo;CotEditor – Lightweight Plain-Text Editor for macOS&rdquo;, Hacker News, 16 Jul 2022, url
+<a href="https://news.ycombinator.com/item?id=32114699" target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://news.ycombinator.com/item?id=32114699 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261226].&#160;<a href=#fnref:2 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:3>
+<p>GPT-6, &ldquo;Sorting and Renaming Hugo Posts by Date on macOS&rdquo;, ChatGPT, 26 Dec 2026, url
+<a href=https://chatgpt.com/share/6b2facab-d768-83ec-80fb-ab48b6dd0726 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b2facab-d768-83ec-80fb-ab48b6dd0726 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261226].&#160;<a href=#fnref:3 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:4>
+<p>Dejan Panovski, &ldquo;Bash Comments: Single-Line, Multiline, and Best Practices&rdquo;, Linuxize, 12 Dec 2026, url
+<a href=https://linuxize.com/post/bash-comments/ target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://linuxize.com/post/bash-comments/ <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261226].&#160;<a href=#fnref:4 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:5>
+<p>Razvan Ludosanu, &ldquo;Chmod +X&rdquo;, Warp, 3 Aug 2023, url
+<a href=https://www.warp.dev/terminus/chmod-x target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://www.warp.dev/terminus/chmod-x <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261226].&#160;<a href=#fnref:5 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</main>
+<footer>
+<link rel=stylesheet href='/css/footer.css?v=1798500291'>
+<p>
+Copyright Sparisoma Viridi 2026<a href=/butiran/h2/ style=cursor:text>.</a>
+All rights reserved.
+Unless stated otherwise in a note.
+</p>
+</footer>
+</body>
+</html>

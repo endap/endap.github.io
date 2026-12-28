@@ -1,0 +1,180 @@
+<!doctype html><html lang=en-us dir=ltr>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width">
+<meta name=color-scheme content="light dark">
+<link rel=icon href=/favicon-32.png sizes=32x32 type=image/png>
+<link rel=icon href=/favicon-16.png sizes=16x16 type=image/png>
+<link rel=apple-touch-icon href=/icons/icon-192.png>
+<link rel=manifest href=/manifest.json>
+<meta name=theme-color content="#1a1a1a">
+<title>euler method intro | endap</title>
+<link rel=stylesheet href=/css/main.min.3edce66c97b8f383e9941a14e20ba8782512be3ccf00e02c7baae10aefc1d275.css integrity="sha256-PtzmbJe484PplBoU4guoeCUSvjzPAOAse6rhCu/B0nU=" crossorigin=anonymous>
+<link rel=stylesheet href=/css/ca.min.c39f7021597be65b2ee903490e88bb947ae403938a97e0e5ecab7677a74028bd.css integrity="sha256-w59wIVl75lsu6QNJDoi7lHrkA5OKl+Dl7Kt2d6dAKL0=" crossorigin=anonymous>
+<script src=/js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js integrity="sha256-I80MfYNyY7nq65buLZzPopadqj+gD6HB/ocBqbhyUaE=" crossorigin=anonymous></script>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css>
+</head>
+<body>
+<header>
+<link rel=stylesheet href='/css/header.css?v=1798500291'>
+<h1>endap</h1>
+<nav>
+<ul>
+<li>
+<a href=/>Home</a>
+</li>
+</ul>
+</nav>
+</header>
+<main>
+<head>
+<link rel=stylesheet href='/css/notes.css?v=1798500291'>
+</head>
+<div class=note-container>
+<h1 class=note-title>
+euler method intro
+</h1>
+<div class=info-after-title>
+<ul class=authors-container>
+<li class=author>
+<a href=https://endap.github.io/authors/viridi/>Sparisoma Viridi</a>
+</li>
+</ul>
+<div class=date-reading-time-edit>
+<time datetime="2026-12-24T17:32:43 07:00">24 Dec 2026</time>
+&#183;
+3 mins read
+</div>
+</div>
+<div class=note-content>
+<p>Studies of Science, Technology, Engineering and Mathematics (STEM) help students 21st century skills, whose development can use mathematical modeling to promote creative thinking, creativity, and collaboration <sup id=fnref:1><a href=#fn:1 class=footnote-ref role=doc-noteref>1</a></sup>. Modelling all kinds of real and virtual phenomena in the world of STEM requires differential equations, whose most of them are are unsolvable, at least using analytical methods, which pushed the invention of numerical methods as approximate solution <sup id=fnref:2><a href=#fn:2 class=footnote-ref role=doc-noteref>2</a></sup>.</p>
+<p>In the 18th century a Swiss mathematician named Leonhard Euler developed a numerical technique used to approximate solutions to ordinary differential equations (ODEs), which is known as Euler method <sup id=fnref:3><a href=#fn:3 class=footnote-ref role=doc-noteref>3</a></sup>. It is a first-order numerical procedure for solving ODEs with a given initial value <sup id=fnref:4><a href=#fn:4 class=footnote-ref role=doc-noteref>4</a></sup>, that approximates the solution by using the differential equation’s slope at the current point to predict the next point <sup id=fnref:5><a href=#fn:5 class=footnote-ref role=doc-noteref>5</a></sup>. This method treats the derivatives in the equation as being constant over short steps <sup id=fnref:6><a href=#fn:6 class=footnote-ref role=doc-noteref>6</a></sup>. It uses the approximation of derivative and solve it to get value of the fuction advanced one time step <sup id=fnref:7><a href=#fn:7 class=footnote-ref role=doc-noteref>7</a></sup>, that can also be seen, this forward Euler method, as a truncated Taylor series expansion <sup id=fnref:8><a href=#fn:8 class=footnote-ref role=doc-noteref>8</a></sup>.</p>
+<p>This method helps math plays a starring role in the movie &ldquo;Hidden Figures&rdquo;, which is, of course, clearly dramatized for Hollywood <sup id=fnref:9><a href=#fn:9 class=footnote-ref role=doc-noteref>9</a></sup>.</p>
+<p>There are many different methods that can be used to approximate solutions to a differential equation and the one of the oldest and easiest to use is Euler&rsquo;s method <sup id=fnref:10><a href=#fn:10 class=footnote-ref role=doc-noteref>10</a></sup>. This method can be advanced to get minimum total error by finding optimal step size, that is calculated at each step <sup id=fnref:11><a href=#fn:11 class=footnote-ref role=doc-noteref>11</a></sup>. This method is the simplest of a whole family of methods called the Runge-Kutta methods <sup id=fnref:12><a href=#fn:12 class=footnote-ref role=doc-noteref>12</a></sup>.</p>
+<h2 id=refs>refs</h2>
+<div class=footnotes role=doc-endnotes>
+<hr>
+<ol>
+<li id=fn:1>
+<p>Shannon L. Navy, Fatma Kaya, Brian Boone, Christine Brewster, Kelly Calvelage, Tanzimul Ferdous, Ebony Hood, Laura Sass, Maggie Zimmerman, &ldquo;&lsquo;Beyond an acronym, STEM is…&rsquo;: Perceptions of STEM&rdquo;, School Science and Mathematics, vol 121, no 1, pp 36-45, Jan 2021, url
+<a href=https://doi.org/10.1111/ssm.12442 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://doi.org/10.1111/ssm.12442 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+.&#160;<a href=#fnref:1 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:2>
+<p>Oscar Nieves, &ldquo;Euler’s method simply explained&rdquo;, Medium, 3 Oct 2022, url
+<a href=http://medium.com/p/95d5cd351327 target=_blank rel="nofollow noopener noreferrer">
+<span>
+http://medium.com/p/95d5cd351327 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261224].&#160;<a href=#fnref:2 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:3>
+<p>Ashish Tiwari, &ldquo;Eulers Method Practice Problems&rdquo;, GeeksforGeeks, 23 Jul 2025, url
+<a href=https://www.geeksforgeeks.org/maths/eulers-method-practice-problems/ target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://www.geeksforgeeks.org/maths/eulers-method-practice-problems/ <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261224].&#160;<a href=#fnref:3 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:4>
+<p>freeCodeCamp, &ldquo;Euler&rsquo;s Method Explained with Examples&rdquo;, freeCodeCamp, 26 Jan 2020, url
+<a href=https://www.freecodecamp.org/news/eulers-method-explained-with-examples/ target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://www.freecodecamp.org/news/eulers-method-explained-with-examples/ <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261224].&#160;<a href=#fnref:4 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:5>
+<p>Brian M. Woody, &ldquo;Euler’s Method Explained: Formula, Steps, Accuracy, and a Worked Example&rdquo;, Woody Calclulus, 28 Jul 2026, url
+<a href=https://www.brianwoody.com/eulers-method-differential-equations-formula-example/ target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://www.brianwoody.com/eulers-method-differential-equations-formula-example/ <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261224].&#160;<a href=#fnref:5 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:6>
+<p>Roger B., Dan Finlay, &ldquo;Euler&rsquo;s Method (DP IB Analysis & Approaches (AA): HL): Revision Note&rdquo;, Save My Exams, url
+<a href=https://www.savemyexams.com/dp/maths/ib/aa/21/hl/revision-notes/calculus/differential-equations/numerical-solutions-to-differential-equations/ target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://www.savemyexams.com/dp/maths/ib/aa/21/hl/revision-notes/calculus/differential-equations/numerical-solutions-to-differential-equations/ <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261224].&#160;<a href=#fnref:6 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:7>
+<p>Steven M. LaValle, &ldquo;Euler method&rdquo;, in Planning Algorithm (web version), 14 Aug 2020, url
+<a href=https://lavalle.pl/planning/node749.html target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://lavalle.pl/planning/node749.html <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261224].&#160;<a href=#fnref:7 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:8>
+<p>R. Sureshkumar, Nikos Drakos (translator), Michael Zeltkevic (translator), &ldquo;Forward and Backward Euler Methods&rdquo;, 10.001: Numerical Solution of Ordinary Differential Equations, 15 Apr 1998, url
+<a href=https://web.mit.edu/10.001/Web/Course_Notes/Differential_Equations_Notes/node3.html target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://web.mit.edu/10.001/Web/Course_Notes/Differential_Equations_Notes/node3.html <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261224].&#160;<a href=#fnref:8 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:9>
+<p>Catherine Meyers, &ldquo;Exploring the Math in &lsquo;Hidden Figures&rsquo;&rdquo;, Inside Science, 24 Feb 2017, url
+<a href=https://www.aip.org/inside-science/exploring-the-math-in-hidden-figures target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://www.aip.org/inside-science/exploring-the-math-in-hidden-figures <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261224].&#160;<a href=#fnref:9 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:10>
+<p>Paul Dawkins, &ldquo;Section 2.9 : Euler&rsquo;s Method&rdquo;, Paul&rsquo;s Online Notes, 31 Jul 2026, url
+<a href=https://tutorial.math.lamar.edu/classes/de/eulersmethod.aspx target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://tutorial.math.lamar.edu/classes/de/eulersmethod.aspx <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261224].&#160;<a href=#fnref:10 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:11>
+<p>Elizabeth A. Kalinina, &ldquo;The most precise computations using Euler&rsquo;s method in standard floating-point arithmetic applied to modelling of biological systems&rdquo;, Computer Methods and Program in Biomedicine, vol 111, no 2, pp 471-479, Aug 2013, url
+<a href=https://doi.org/10.1016/j.cmpb.2013.04.001 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://doi.org/10.1016/j.cmpb.2013.04.001 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+.&#160;<a href=#fnref:11 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:12>
+<p>-, &ldquo;The Euler method: How to approximate solutions to ordinary differential equations&rdquo;, Plus, University of Cambridge, 23 Jan 2025, url
+<a href=https://plus.maths.org/euler-method target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://plus.maths.org/euler-method <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261224].&#160;<a href=#fnref:12 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</main>
+<footer>
+<link rel=stylesheet href='/css/footer.css?v=1798500291'>
+<p>
+Copyright Sparisoma Viridi 2026<a href=/butiran/h2/ style=cursor:text>.</a>
+All rights reserved.
+Unless stated otherwise in a note.
+</p>
+</footer>
+</body>
+</html>

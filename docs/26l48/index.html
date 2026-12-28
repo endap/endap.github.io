@@ -1,0 +1,131 @@
+<!doctype html><html lang=en-us dir=ltr>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width">
+<meta name=color-scheme content="light dark">
+<link rel=icon href=/favicon-32.png sizes=32x32 type=image/png>
+<link rel=icon href=/favicon-16.png sizes=16x16 type=image/png>
+<link rel=apple-touch-icon href=/icons/icon-192.png>
+<link rel=manifest href=/manifest.json>
+<meta name=theme-color content="#1a1a1a">
+<title>long-rod resistance-data | endap</title>
+<link rel=stylesheet href=/css/main.min.3edce66c97b8f383e9941a14e20ba8782512be3ccf00e02c7baae10aefc1d275.css integrity="sha256-PtzmbJe484PplBoU4guoeCUSvjzPAOAse6rhCu/B0nU=" crossorigin=anonymous>
+<link rel=stylesheet href=/css/ca.min.c39f7021597be65b2ee903490e88bb947ae403938a97e0e5ecab7677a74028bd.css integrity="sha256-w59wIVl75lsu6QNJDoi7lHrkA5OKl+Dl7Kt2d6dAKL0=" crossorigin=anonymous>
+<script src=/js/main.23cd0c7d837263b9eaeb96ee2d9ccfa2969daa3fa00fa1c1fe8701a9b87251a1.js integrity="sha256-I80MfYNyY7nq65buLZzPopadqj+gD6HB/ocBqbhyUaE=" crossorigin=anonymous></script>
+<link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css>
+</head>
+<body>
+<header>
+<link rel=stylesheet href='/css/header.css?v=1798500291'>
+<h1>endap</h1>
+<nav>
+<ul>
+<li>
+<a href=/>Home</a>
+</li>
+</ul>
+</nav>
+</header>
+<main>
+<head>
+<link rel=stylesheet href='/css/notes.css?v=1798500291'>
+</head>
+<div class=note-container>
+<h1 class=note-title>
+long-rod resistance-data
+</h1>
+<div class=info-after-title>
+<ul class=authors-container>
+<li class=author>
+<a href=https://endap.github.io/authors/viridi/>Sparisoma Viridi</a>
+</li>
+</ul>
+<div class=date-reading-time-edit>
+<time datetime="2026-12-23T06:57:19 07:00">23 Dec 2026</time>
+&#183;
+2 mins read
+</div>
+</div>
+<div class=note-content>
+<p>Hypothetical data generator from
+<a href=/26l16/>
+<span>
+26l16
+</span>
+</a>
+as the model and
+<a href=/26l18/>
+<span>
+26l18
+</span>
+</a>
+as the problem is presented here.</p>
+<script src=/js/chartjs/4.5.1/chart.umd.min.js defer></script>
+<h2 id=diameter-profile>diameter profile</h2>
+<p>Thinning defect is represented using following equation</p>
+<p>$$\tag{1}
+D(x) = d_0 \cdot \left\{
+\begin{matrix}
+1, & x_d - \frac12 l \le x, \newline
+\tfrac12 (1 - \alpha) \left\{ 1 + \cos k[x - (x_d - \tfrac12 l)] \right\} + \alpha, & x_d - \frac12 l \le x \le x_d + \frac12 l &lt; x, \newline
+1, & x \le x_d + \frac12 l,
+\end{matrix}
+\right.
+$$</p>
+<p>where the profile is illustrated in Fig 1 as follows.</p>
+<div id=cnt1></div>
+<script>document.addEventListener("DOMContentLoaded",function(){const n=document.getElementById("cnt1");Object.assign(n.style,{width:"100%"});const e=document.createElement("canvas");Object.assign(e.style,{width:"100%",border:"1px solid var(--muted-border)"});function s(e){return getComputedStyle(document.documentElement).getPropertyValue(e).trim()}function t(e,t,n,s,o){const a=2*Math.PI/n;let i=1;return t-.5*n<e&&e<t+.5*n&&(i=.5*(1-o)*(1+Math.cos(a*(e-(t-.5*n))))+o),s*i}function o(){const r=1,n=0,f=r,e=500,i=.01,s=.4,a=.5*r,g=2*Math.PI/s,o=(f-n)/e,c=.8,l=[];for(let r=0;r<e;r++){const m=2*Math.PI*r/e,d=n+r*o,u=t(d,a,s,i,c),h={x:d,y:u};l.push(h)}const d=.6,u=[];for(let r=0;r<e;r++){const m=2*Math.PI*r/e,c=n+r*o,l=t(c,a,s,i,d),h={x:c,y:l};u.push(h)}const h=.4,m=[];for(let r=0;r<e;r++){const u=2*Math.PI*r/e,c=n+r*o,l=t(c,a,s,i,h),d={x:c,y:l};m.push(d)}const p={datasets:[{label:"α = "+c,data:l,backgroundColor:"rgb(255, 99, 132)",pointRadius:1,pointHoverRadius:4},{label:"α = "+d,data:u,backgroundColor:"rgb(132, 255, 99)",pointRadius:1,pointHoverRadius:4},{label:"α = "+h,data:m,backgroundColor:"rgb(99, 132, 255)",pointRadius:1,pointHoverRadius:4}]};return p}const i={type:"scatter",data:o(),options:{responsive:!1,maintainAspectRatio:!1,scales:{x:{type:"linear",position:"bottom",grid:{color:s("--muted-border")},title:{text:"x",display:!0}},y:{type:"linear",position:"left",grid:{color:s("--muted-border")},title:{text:"D",display:!0},min:0,max:.012}}}};n.append(e),new Chart(e,i)})</script>
+<p>Figure 1. Diameter profile $D(x)$ for $L$ = 1, $d_0$ = 0.01, $x_d$ = 0.5, $l$ = 0.4, and various $\alpha$ values.</p>
+<p>Notice that vertical axis $D$ and horizontal axis $x$ have different scale.</p>
+<h2 id=resistance-measurement>resistance measurement</h2>
+<p>Resistance measurement from two points $x_a$ and $x_b$ is given by</p>
+<p>$$\tag{2}
+R(x_a, x_b) \approx \frac{2 \rho \Delta x}{\pi^2} \sum_{i=1}^n \left[ \frac{1}{D^2(x_i)} + \frac{1}{D^2(x_{i+1})} \right],
+$$</p>
+<p>whose results are illustrated in following Figs 2 and 3.</p>
+<div id=cnt2></div>
+<script>document.addEventListener("DOMContentLoaded",function(){const n=document.getElementById("cnt2");Object.assign(n.style,{width:"100%"});const e=document.createElement("canvas");Object.assign(e.style,{width:"100%",border:"1px solid var(--muted-border)"});function s(e){return getComputedStyle(document.documentElement).getPropertyValue(e).trim()}function o(e,t,n,s,o){const a=2*Math.PI/n;let i=1;return t-.5*n<e&&e<t+.5*n&&(i=.5*(1-o)*(1+Math.cos(a*(e-(t-.5*n))))+o),s*i}function t(e,t,n,s,i,a,r){const c=1e3,d=(t-e)/c;let l=0;for(let u=0;u<c;u++){const h=o(e,s,i,a,r),m=o(t,s,i,a,r),f=1/(h*h)+1/(m*m),p=2*n*d/(Math.PI*Math.PI)*f;l+=p}return l}function i(){const l=1,n=0,p=l,e=1e3,a=.01,s=.4,i=.5*l,v=2*Math.PI/s,o=(p-n)/e,r=.8,b=.01,d=1,u=[];for(let c=0;c<e;c++){const l=n+c*o,h=t(0,l,d,i,s,a,r),m={x:l,y:h};u.push(m)}const h=2,m=[];for(let c=0;c<e;c++){const l=n+c*o,d=t(0,l,h,i,s,a,r),u={x:l,y:d};m.push(u)}const f=4,c=[];for(let l=0;l<e;l++){const d=n+l*o,u=t(0,d,f,i,s,a,r),h={x:d,y:u};c.push(h)}const g={datasets:[{label:"ρ = "+d,data:u,backgroundColor:"rgb(255, 99, 132)",pointRadius:1,pointHoverRadius:4},{label:"ρ = "+h,data:m,backgroundColor:"rgb(132, 255, 99)",pointRadius:1,pointHoverRadius:4},{label:"ρ = "+f,data:c,backgroundColor:"rgb(99, 132, 255)",pointRadius:1,pointHoverRadius:4}]};return g}const a={type:"scatter",data:i(),options:{responsive:!1,maintainAspectRatio:!1,scales:{x:{type:"linear",position:"bottom",grid:{color:s("--muted-border")},title:{text:"x",display:!0}},y:{type:"linear",position:"left",grid:{color:s("--muted-border")},title:{text:"R",display:!0}}}}};n.append(e),new Chart(e,a)})</script>
+<p>Figure 2. Resistance measurement $R(x_a, x_b)$ with $x_a$ = 0 and $x_b = x$ with various ρ values.</p>
+<p>A way to use $x_a$ and $x_b$ is by fixing $x_a = 0$ and move $x_b$ as $x$. Result of this approach is given in Fig 2.</p>
+<div id=cnt3></div>
+<script>document.addEventListener("DOMContentLoaded",function(){const n=document.getElementById("cnt3");Object.assign(n.style,{width:"100%"});const e=document.createElement("canvas");Object.assign(e.style,{width:"100%",border:"1px solid var(--muted-border)"});function s(e){return getComputedStyle(document.documentElement).getPropertyValue(e).trim()}function o(e,t,n,s,o){const a=2*Math.PI/n;let i=1;return t-.5*n<e&&e<t+.5*n&&(i=.5*(1-o)*(1+Math.cos(a*(e-(t-.5*n))))+o),s*i}function t(e,t,n,s,i,a,r){const c=1e3,d=(t-e)/c;let l=0;for(let u=0;u<c;u++){const h=o(e,s,i,a,r),m=o(t,s,i,a,r),f=1/(h*h)+1/(m*m),p=2*n*d/(Math.PI*Math.PI)*f;l+=p}return l}function i(){const d=1,n=0,g=d,e=1e3,a=.01,s=.4,r=.5*d,b=2*Math.PI/s,o=(g-n)/e,i=1,c=.8,u=[],h=.01;for(let l=0;l<e;l++){const d=n+l*o,m=t(d,d+h,i,r,s,a,c),f={x:d,y:m};u.push(f)}const l=[],m=.05;for(let d=0;d<e;d++){const u=n+d*o,h=t(u,u+m,i,r,s,a,c),f={x:u,y:h};l.push(f)}const f=[],p=.1;for(let l=0;l<e;l++){const d=n+l*o,u=t(d,d+p,i,r,s,a,c),h={x:d,y:u};f.push(h)}const v={datasets:[{label:"δx = "+h,data:u,backgroundColor:"rgb(255, 99, 132)",pointRadius:1,pointHoverRadius:4},{label:"δx = "+m,data:l,backgroundColor:"rgb(132, 255, 99)",pointRadius:1,pointHoverRadius:4},{label:"δx = "+p,data:f,backgroundColor:"rgb(99, 132, 255)",pointRadius:1,pointHoverRadius:4}]};return v}const a={type:"scatter",data:i(),options:{responsive:!1,maintainAspectRatio:!1,scales:{x:{type:"linear",position:"bottom",grid:{color:s("--muted-border")},title:{text:"x",display:!0}},y:{type:"linear",position:"left",grid:{color:s("--muted-border")},title:{text:"R",display:!0}}}}};n.append(e),new Chart(e,a)})</script>
+<p>Figure 3. Resistance measurement $R(x_a, x_b)$ with $x_a$ = x and $x_b = x_a + \delta x$ with ρ = 1 Ω/m and various value of δx.</p>
+<p>Notice the difference between Fig 2 and Fig 3, where the later can be considered soft of as gradient of the former.</p>
+<h2 id=notes>notes</h2>
+<ul>
+<li>Resistance data generated long-rod model has been given in the form of xy-scatter plot using Eqns (1) and (2).</li>
+<li>There are two approaches in measuring resistance $R(x_a, x_b)$, which are single-probe and two-probe scanning methods <sup id=fnref:1><a href=#fn:1 class=footnote-ref role=doc-noteref>1</a></sup>.</li>
+<li>Distance between two probes in two-proble scanning method determines the accuracy of center of thinning defect as shown in Fig 3.</li>
+</ul>
+<h2 id=refs>refs</h2>
+<div class=footnotes role=doc-endnotes>
+<hr>
+<ol>
+<li id=fn:1>
+<p>GPT-6, &ldquo;Terminology for Proble Movement&rdquo;, ChatGPT, 23 Dec 2026, url
+<a href=https://chatgpt.com/share/6b2b5c8c-1448-83ec-b943-aebfd87ba657 target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://chatgpt.com/share/6b2b5c8c-1448-83ec-b943-aebfd87ba657 <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261223].&#160;<a href=#fnref:1 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<link rel=stylesheet href=https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css integrity=sha384-vKruj+a13U8yHIkAyGgK1J3ArTLzrFGBbBc0tDp4ad/EyewESeXE/Iv67Aj8gKZ0 crossorigin=anonymous>
+<script defer src=https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.js integrity=sha384-PwRUT/YqbnEjkZO0zZxNqcxACrXe+j766U2amXcgMg5457rve2Y7I6ZJSm2A0mS4 crossorigin=anonymous></script>
+<script defer src=https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/mhchem.min.js integrity=sha384-ifpG+NlgMq0kvOSGqGQxW1mJKpjjMDmZdpKGq3tbvD3WPhyshCEEYClriK/wRVU0 crossorigin=anonymous></script>
+<script defer src=https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/contrib/auto-render.min.js integrity=sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05 crossorigin=anonymous onload='renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:!0},{left:"$",right:"$",display:!1},{left:"\\(",right:"\\)",display:!1},{left:"\\[",right:"\\]",display:!0}]})'></script>
+</main>
+<footer>
+<link rel=stylesheet href='/css/footer.css?v=1798500291'>
+<p>
+Copyright Sparisoma Viridi 2026<a href=/butiran/h2/ style=cursor:text>.</a>
+All rights reserved.
+Unless stated otherwise in a note.
+</p>
+</footer>
+</body>
+</html>
