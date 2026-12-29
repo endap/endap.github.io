@@ -16,7 +16,7 @@
 </head>
 <body>
 <header>
-<link rel=stylesheet href='/css/header.css?v=1798500291'>
+<link rel=stylesheet href='/css/header.css?v=1798521211'>
 <h1>endap</h1>
 <nav>
 <ul>
@@ -28,7 +28,7 @@
 </header>
 <main>
 <head>
-<link rel=stylesheet href='/css/notes.css?v=1798500291'>
+<link rel=stylesheet href='/css/notes.css?v=1798521211'>
 </head>
 <div class=note-container>
 <h1 class=note-title>
@@ -43,7 +43,7 @@ sba-po agent-attributes
 <div class=date-reading-time-edit>
 <time datetime="2026-12-29T05:29:18 07:00">29 Dec 2026</time>
 &#183;
-2 mins read
+3 mins read
 </div>
 </div>
 <div class=note-content>
@@ -58,7 +58,7 @@ titled sba-po model-intro-pos. In this post required equations are proposed. Som
 <p>Since agent-based modeling (ABM) will be used for the sba-po model, first step is to define required attributes of an agent, where the implementation could be using an bject-oriented, a data-oriented, or even
 a hybrid object-oriented + data-oriented architecture <sup id=fnref:1><a href=#fn:1 class=footnote-ref role=doc-noteref>1</a></sup>.</p>
 <p>Table 1. Agent attributes v0.
-<link rel=stylesheet href="/css/table-0.css?v=1798500291">
+<link rel=stylesheet href="/css/table-0.css?v=1798521187">
 <div class=table-0>
 <table>
 <thead>
@@ -82,7 +82,7 @@ a hybrid object-oriented + data-oriented architecture <sup id=fnref:1><a href=#f
 </p>
 <p>Initial version, or v0, of agent attributes are shown in Table 1 as suggested <sup id=fnref:2><a href=#fn:2 class=footnote-ref role=doc-noteref>2</a></sup>.</p>
 <p>Table 2. Explanation of agent attributes v0.
-<link rel=stylesheet href="/css/table-0.css?v=1798500291">
+<link rel=stylesheet href="/css/table-0.css?v=1798521187">
 <div class=table-0>
 <table>
 <thead>
@@ -123,6 +123,17 @@ a hybrid object-oriented + data-oriented architecture <sup id=fnref:1><a href=#f
 </div>
 </p>
 <p>Each attributes has its own description, that might be different in details in various perspectives, but at least it has basic meaning in Table 2 as discussed <sup id=fnref:3><a href=#fn:3 class=footnote-ref role=doc-noteref>3</a></sup>.</p>
+<h2 id=prices>prices</h2>
+<p>There are terms that will be used in the model related to the prices as follows <sup id=fnref:4><a href=#fn:4 class=footnote-ref role=doc-noteref>4</a></sup>.</p>
+<ul>
+<li>Supplier&rsquo;s reservation price: Minimum price supplier will accept.</li>
+<li>Buyer&rsquo;s reservation price: Maximum price buyer will pay.</li>
+<li>Asking price: Opening price by supplier.</li>
+<li>Bid price: Opening price by buyer.</li>
+<li>Agreed price: Final price settled between the supplier&rsquo;s reservation price (floor) and the buyer&rsquo;s reservation price (ceiling).</li>
+</ul>
+<p>For the implementation three letter abbreviation srp, brp, ask, bid, agr can be used <sup id=fnref:5><a href=#fn:5 class=footnote-ref role=doc-noteref>5</a></sup>.</p>
+<p>Agent will act as business entity that can be specialized as supplier, buyer, or both. Supplier has srp and ask, while buyer has brp and bid, and the agr belongs to the transaction and not the Agent <sup id=fnref:6><a href=#fn:6 class=footnote-ref role=doc-noteref>6</a></sup>.</p>
 <h2 id=refs>refs</h2>
 <div class=footnotes role=doc-endnotes>
 <hr>
@@ -154,13 +165,40 @@ https://grok.com/share/c2hhcmQtNQ_e6a7533e-014e-4897-b73c-c2ea3b9d6ae2 <i class=
 </a>
 [20261229].&#160;<a href=#fnref:3 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
 </li>
+<li id=fn:4>
+<p>Helium, &ldquo;Bid–Ask Spread and Agreed Price Terminology&rdquo;, Gemini, 29 Dec 2026, url
+<a href=https://share.gemini.google/dw6GYFI6MK4A target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://share.gemini.google/dw6GYFI6MK4A <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261229].&#160;<a href=#fnref:4 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:5>
+<p>N/A, &ldquo;Three-Letter Price Abbreviations for Price Objects&rdquo;, Perplexity, 29 Dec 2026, url
+<a href=https://www.perplexity.ai/session/457321b3-7739-4ebf-8810-49627d2c551a target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://www.perplexity.ai/session/457321b3-7739-4ebf-8810-49627d2c551a <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261226].&#160;<a href=#fnref:5 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
+<li id=fn:6>
+<p>Copilot with GPT-6 Reasoning, &ldquo;Agent-Based Price Negotiation Design&rdquo;, Microsoft Copilot, 29 Dec 2026, url
+<a href=https://copilot.cloud.microsoft/chat/share/eyJzaGFyZUlkIjoiNjQ0YTBlY2MtMDE0OS00YjE0LTg2NDctNjc2NGM2ZTc4NDQ0IiwiY29udmVyc2F0aW9uSWQiOiI3ZTk3MGQzMS04OGQzLTQwOTMtYWE2ZC0yYWQ1ZjljMmMzMmYifQ%3D%3D target=_blank rel="nofollow noopener noreferrer">
+<span>
+https://copilot.cloud.microsoft/chat/share/eyJzaGFyZUlkIjoiNjQ0YTBlY2MtMDE0OS00YjE0LTg2NDctNjc2NGM2ZTc4NDQ0IiwiY29udmVyc2F0aW9uSWQiOiI3ZTk3MGQzMS04OGQzLTQwOTMtYWE2ZC0yYWQ1ZjljMmMzMmYifQ%3D%3D <i class="fa fa-external-link" style=font-size:14px></i>
+</span>
+</a>
+[20261229].&#160;<a href=#fnref:6 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p>
+</li>
 </ol>
 </div>
 </div>
 </div>
 </main>
 <footer>
-<link rel=stylesheet href='/css/footer.css?v=1798500291'>
+<link rel=stylesheet href='/css/footer.css?v=1798521211'>
 <p>
 Copyright Sparisoma Viridi 2026<a href=/butiran/h2/ style=cursor:text>.</a>
 All rights reserved.
